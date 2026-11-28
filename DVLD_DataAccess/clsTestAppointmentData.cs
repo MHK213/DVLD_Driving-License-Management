@@ -111,14 +111,14 @@ namespace DVLD_DataAccess
         }
 
         public static int AddNewTestAppointment(int testTypeID, int localDrivingLicenseApplicationID, DateTime appointmentDate,
-            decimal paidFees, int createdByUserID, bool isLocked, int retakeTestApplicationID)
+            decimal paidFees, int createdByUserID, int retakeTestApplicationID)
         {
             int testAppointmentID = -1;
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
             string query = @"INSERT INTO TestAppointments (TestTypeID, LocalDrivingLicenseApplicationID, AppointmentDate, PaidFees, CreatedByUserID, IsLocked, RetakeTestApplicationID)
-                                VALUES (@TestTypeID, @LocalDrivingLicenseApplicationID, @AppointmentDate, @PaidFees, @CreatedByUserID, @IsLocked, @RetakeTestApplicationID)
+                                VALUES (@TestTypeID, @LocalDrivingLicenseApplicationID, @AppointmentDate, @PaidFees, @CreatedByUserID, 0, @RetakeTestApplicationID)
                                 SELECT SCOPE_IDENTITY()";
 
             SqlCommand command = new SqlCommand(query, connection);
@@ -128,9 +128,12 @@ namespace DVLD_DataAccess
             command.Parameters.AddWithValue("@AppointmentDate", appointmentDate);
             command.Parameters.AddWithValue("@PaidFees", paidFees);
             command.Parameters.AddWithValue("@CreatedByUserID", createdByUserID);
-            command.Parameters.AddWithValue("@IsLocked", isLocked);
 
-            command.Parameters.AddWithValue("@RetakeTestApplicationID", retakeTestApplicationID == -1 ? (object)DBNull.Value : retakeTestApplicationID);
+            if (retakeTestApplicationID == -1)
+
+                command.Parameters.AddWithValue("@RetakeTestApplicationID", DBNull.Value);
+            else
+                command.Parameters.AddWithValue("@RetakeTestApplicationID", retakeTestApplicationID);
 
             try
             {

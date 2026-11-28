@@ -59,7 +59,7 @@ namespace DVLD_Business
 
         private bool _AddNewTestAppointment()
         {
-            TestAppointmentID = clsTestAppointmentData.AddNewTestAppointment((int)TestTypeID, LocalDrivingLicenseApplicationID, AppointmentDate, PaidFees, CreatedByUserID, IsLocked, 
+            TestAppointmentID = clsTestAppointmentData.AddNewTestAppointment((int)TestTypeID, LocalDrivingLicenseApplicationID, AppointmentDate, PaidFees, CreatedByUserID, 
                 RetakeTestApplicationID);
 
             return (TestAppointmentID != -1);

@@ -265,6 +265,7 @@ namespace DVLD.Test.Controls
             _TestAppointmentInfo.LocalDrivingLicenseApplicationID = _LocalDrivingLicenseApplicationInfo.LocalDrivingLicenseApplicationID;
             _TestAppointmentInfo.AppointmentDate = dtpTestDate.Value;
             _TestAppointmentInfo.PaidFees = Convert.ToDecimal(lblFees.Text);
+            _TestAppointmentInfo.CreatedByUserID = clsGlobal.CurrentUser.UserID;
 
             if (_TestAppointmentInfo.Save())
             {

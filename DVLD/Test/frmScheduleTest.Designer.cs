@@ -26,9 +26,9 @@ namespace DVLD.Test
             this.ctrlScheduleTest1 = new DVLD.Test.Controls.ctrlScheduleTest();
             this.btnClose = new System.Windows.Forms.Button();
             this.SuspendLayout();
-            //
+            // 
             // ctrlScheduleTest1
-            //
+            // 
             this.ctrlScheduleTest1.BackColor = System.Drawing.Color.White;
             this.ctrlScheduleTest1.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.ctrlScheduleTest1.Location = new System.Drawing.Point(6, 8);
@@ -37,9 +37,9 @@ namespace DVLD.Test
             this.ctrlScheduleTest1.Size = new System.Drawing.Size(533, 560);
             this.ctrlScheduleTest1.TabIndex = 0;
             this.ctrlScheduleTest1.TestTypeID = DVLD_Business.clsTestType.enTestType.VisionTest;
-            //
+            // 
             // btnClose
-            //
+            // 
             this.btnClose.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(50)))), ((int)(((byte)(80)))));
             this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnClose.FlatAppearance.BorderSize = 0;
@@ -59,9 +59,9 @@ namespace DVLD.Test
             this.btnClose.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnClose.UseVisualStyleBackColor = false;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
-            //
+            // 
             // frmScheduleTest
-            //
+            // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
@@ -79,6 +79,7 @@ namespace DVLD.Test
             this.Text = "Schedule Test";
             this.Load += new System.EventHandler(this.frmScheduleTest_Load);
             this.ResumeLayout(false);
+
         }
 
         #endregion
