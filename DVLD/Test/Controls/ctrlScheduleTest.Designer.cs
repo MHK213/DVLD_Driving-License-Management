@@ -98,7 +98,7 @@ namespace DVLD.Test.Controls
             this.gbTestType.Location = new System.Drawing.Point(5, 5);
             this.gbTestType.Name = "gbTestType";
             this.gbTestType.Padding = new System.Windows.Forms.Padding(10);
-            this.gbTestType.Size = new System.Drawing.Size(523, 707);
+            this.gbTestType.Size = new System.Drawing.Size(523, 490);
             this.gbTestType.TabIndex = 152;
             this.gbTestType.TabStop = false;
             this.gbTestType.Text = "Test Appointment";
@@ -108,20 +108,20 @@ namespace DVLD.Test.Controls
             this.pbTestTypeImage.BackColor = System.Drawing.Color.White;
             this.pbTestTypeImage.Image = global::DVLD.Properties.Resources.driving_test_512;
             this.pbTestTypeImage.InitialImage = null;
-            this.pbTestTypeImage.Location = new System.Drawing.Point(190, 27);
+            this.pbTestTypeImage.Location = new System.Drawing.Point(215, 10);
             this.pbTestTypeImage.Name = "pbTestTypeImage";
-            this.pbTestTypeImage.Size = new System.Drawing.Size(140, 115);
+            this.pbTestTypeImage.Size = new System.Drawing.Size(100, 60);
             this.pbTestTypeImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pbTestTypeImage.TabIndex = 152;
             this.pbTestTypeImage.TabStop = false;
             // 
             // lblTitle
             // 
-            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
+            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 17F, System.Drawing.FontStyle.Bold);
             this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(55)))), ((int)(((byte)(85)))));
-            this.lblTitle.Location = new System.Drawing.Point(20, 145);
+            this.lblTitle.Location = new System.Drawing.Point(20, 70);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(483, 43);
+            this.lblTitle.Size = new System.Drawing.Size(483, 32);
             this.lblTitle.TabIndex = 153;
             this.lblTitle.Text = "Schedule Test";
             this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -132,9 +132,9 @@ namespace DVLD.Test.Controls
             this.lblUserMessage.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lblUserMessage.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblUserMessage.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(45)))), ((int)(((byte)(45)))));
-            this.lblUserMessage.Location = new System.Drawing.Point(20, 192);
+            this.lblUserMessage.Location = new System.Drawing.Point(20, 103);
             this.lblUserMessage.Name = "lblUserMessage";
-            this.lblUserMessage.Size = new System.Drawing.Size(483, 43);
+            this.lblUserMessage.Size = new System.Drawing.Size(483, 30);
             this.lblUserMessage.TabIndex = 188;
             this.lblUserMessage.Text = "Cannot Schedule, Vision Test Should be Passed First.";
             this.lblUserMessage.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -144,7 +144,7 @@ namespace DVLD.Test.Controls
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.label8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(75)))), ((int)(((byte)(90)))));
-            this.label8.Location = new System.Drawing.Point(35, 269);
+            this.label8.Location = new System.Drawing.Point(35, 140);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(112, 25);
             this.label8.TabIndex = 167;
@@ -153,7 +153,7 @@ namespace DVLD.Test.Controls
             // pictureBox4
             // 
             this.pictureBox4.Image = global::DVLD.Properties.Resources.Number_32;
-            this.pictureBox4.Location = new System.Drawing.Point(145, 265);
+            this.pictureBox4.Location = new System.Drawing.Point(145, 136);
             this.pictureBox4.Name = "pictureBox4";
             this.pictureBox4.Size = new System.Drawing.Size(25, 25);
             this.pictureBox4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -165,7 +165,7 @@ namespace DVLD.Test.Controls
             this.lblLocalDrivingLicenseAppID.AutoSize = true;
             this.lblLocalDrivingLicenseAppID.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblLocalDrivingLicenseAppID.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(55)))), ((int)(((byte)(85)))));
-            this.lblLocalDrivingLicenseAppID.Location = new System.Drawing.Point(183, 269);
+            this.lblLocalDrivingLicenseAppID.Location = new System.Drawing.Point(183, 140);
             this.lblLocalDrivingLicenseAppID.Name = "lblLocalDrivingLicenseAppID";
             this.lblLocalDrivingLicenseAppID.Size = new System.Drawing.Size(44, 28);
             this.lblLocalDrivingLicenseAppID.TabIndex = 168;
@@ -176,7 +176,7 @@ namespace DVLD.Test.Controls
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.label10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(75)))), ((int)(((byte)(90)))));
-            this.label10.Location = new System.Drawing.Point(35, 310);
+            this.label10.Location = new System.Drawing.Point(35, 167);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(83, 25);
             this.label10.TabIndex = 170;
@@ -185,7 +185,7 @@ namespace DVLD.Test.Controls
             // pictureBox7
             // 
             this.pictureBox7.Image = global::DVLD.Properties.Resources.License_Type_32;
-            this.pictureBox7.Location = new System.Drawing.Point(145, 306);
+            this.pictureBox7.Location = new System.Drawing.Point(145, 163);
             this.pictureBox7.Name = "pictureBox7";
             this.pictureBox7.Size = new System.Drawing.Size(25, 25);
             this.pictureBox7.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -197,7 +197,7 @@ namespace DVLD.Test.Controls
             this.lblDrivingClass.AutoSize = true;
             this.lblDrivingClass.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblDrivingClass.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(55)))), ((int)(((byte)(85)))));
-            this.lblDrivingClass.Location = new System.Drawing.Point(183, 310);
+            this.lblDrivingClass.Location = new System.Drawing.Point(183, 167);
             this.lblDrivingClass.Name = "lblDrivingClass";
             this.lblDrivingClass.Size = new System.Drawing.Size(89, 28);
             this.lblDrivingClass.TabIndex = 171;
@@ -208,7 +208,7 @@ namespace DVLD.Test.Controls
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.label6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(75)))), ((int)(((byte)(90)))));
-            this.label6.Location = new System.Drawing.Point(35, 351);
+            this.label6.Location = new System.Drawing.Point(35, 194);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(69, 25);
             this.label6.TabIndex = 163;
@@ -217,7 +217,7 @@ namespace DVLD.Test.Controls
             // pictureBox2
             // 
             this.pictureBox2.Image = global::DVLD.Properties.Resources.Person_32;
-            this.pictureBox2.Location = new System.Drawing.Point(145, 347);
+            this.pictureBox2.Location = new System.Drawing.Point(145, 190);
             this.pictureBox2.Name = "pictureBox2";
             this.pictureBox2.Size = new System.Drawing.Size(25, 25);
             this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -229,7 +229,7 @@ namespace DVLD.Test.Controls
             this.lblFullName.AutoSize = true;
             this.lblFullName.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblFullName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(55)))), ((int)(((byte)(85)))));
-            this.lblFullName.Location = new System.Drawing.Point(183, 351);
+            this.lblFullName.Location = new System.Drawing.Point(183, 194);
             this.lblFullName.Name = "lblFullName";
             this.lblFullName.Size = new System.Drawing.Size(89, 28);
             this.lblFullName.TabIndex = 165;
@@ -240,7 +240,7 @@ namespace DVLD.Test.Controls
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(75)))), ((int)(((byte)(90)))));
-            this.label5.Location = new System.Drawing.Point(35, 392);
+            this.label5.Location = new System.Drawing.Point(35, 221);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(55, 25);
             this.label5.TabIndex = 160;
@@ -249,7 +249,7 @@ namespace DVLD.Test.Controls
             // pictureBox1
             // 
             this.pictureBox1.Image = global::DVLD.Properties.Resources.Count_32;
-            this.pictureBox1.Location = new System.Drawing.Point(145, 388);
+            this.pictureBox1.Location = new System.Drawing.Point(145, 217);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(25, 25);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -261,7 +261,7 @@ namespace DVLD.Test.Controls
             this.lblTrial.AutoSize = true;
             this.lblTrial.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblTrial.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(55)))), ((int)(((byte)(85)))));
-            this.lblTrial.Location = new System.Drawing.Point(183, 392);
+            this.lblTrial.Location = new System.Drawing.Point(183, 221);
             this.lblTrial.Name = "lblTrial";
             this.lblTrial.Size = new System.Drawing.Size(44, 28);
             this.lblTrial.TabIndex = 162;
@@ -272,7 +272,7 @@ namespace DVLD.Test.Controls
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(75)))), ((int)(((byte)(90)))));
-            this.label1.Location = new System.Drawing.Point(35, 433);
+            this.label1.Location = new System.Drawing.Point(35, 248);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(58, 25);
             this.label1.TabIndex = 153;
@@ -281,7 +281,7 @@ namespace DVLD.Test.Controls
             // pictureBox8
             // 
             this.pictureBox8.Image = global::DVLD.Properties.Resources.Calendar_32;
-            this.pictureBox8.Location = new System.Drawing.Point(145, 429);
+            this.pictureBox8.Location = new System.Drawing.Point(145, 244);
             this.pictureBox8.Name = "pictureBox8";
             this.pictureBox8.Size = new System.Drawing.Size(25, 25);
             this.pictureBox8.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -293,10 +293,10 @@ namespace DVLD.Test.Controls
             this.dtpTestDate.CustomFormat = "dd/MM/yyyy";
             this.dtpTestDate.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.dtpTestDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpTestDate.Location = new System.Drawing.Point(183, 429);
+            this.dtpTestDate.Location = new System.Drawing.Point(183, 248);
             this.dtpTestDate.MinDate = new System.DateTime(1900, 1, 1, 0, 0, 0, 0);
             this.dtpTestDate.Name = "dtpTestDate";
-            this.dtpTestDate.Size = new System.Drawing.Size(190, 33);
+            this.dtpTestDate.Size = new System.Drawing.Size(190, 30);
             this.dtpTestDate.TabIndex = 155;
             // 
             // label2
@@ -304,7 +304,7 @@ namespace DVLD.Test.Controls
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(75)))), ((int)(((byte)(90)))));
-            this.label2.Location = new System.Drawing.Point(35, 474);
+            this.label2.Location = new System.Drawing.Point(35, 280);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(55, 25);
             this.label2.TabIndex = 157;
@@ -313,7 +313,7 @@ namespace DVLD.Test.Controls
             // pictureBox3
             // 
             this.pictureBox3.Image = global::DVLD.Properties.Resources.money_32;
-            this.pictureBox3.Location = new System.Drawing.Point(145, 470);
+            this.pictureBox3.Location = new System.Drawing.Point(145, 276);
             this.pictureBox3.Name = "pictureBox3";
             this.pictureBox3.Size = new System.Drawing.Size(25, 25);
             this.pictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -325,7 +325,7 @@ namespace DVLD.Test.Controls
             this.lblFees.AutoSize = true;
             this.lblFees.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblFees.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(55)))), ((int)(((byte)(85)))));
-            this.lblFees.Location = new System.Drawing.Point(183, 474);
+            this.lblFees.Location = new System.Drawing.Point(183, 280);
             this.lblFees.Name = "lblFees";
             this.lblFees.Size = new System.Drawing.Size(62, 28);
             this.lblFees.TabIndex = 159;
@@ -345,9 +345,9 @@ namespace DVLD.Test.Controls
             this.gbRetakeTestInfo.Controls.Add(this.lblTotalFees);
             this.gbRetakeTestInfo.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.gbRetakeTestInfo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(55)))), ((int)(((byte)(85)))));
-            this.gbRetakeTestInfo.Location = new System.Drawing.Point(18, 515);
+            this.gbRetakeTestInfo.Location = new System.Drawing.Point(18, 320);
             this.gbRetakeTestInfo.Name = "gbRetakeTestInfo";
-            this.gbRetakeTestInfo.Size = new System.Drawing.Size(487, 115);
+            this.gbRetakeTestInfo.Size = new System.Drawing.Size(487, 80);
             this.gbRetakeTestInfo.TabIndex = 189;
             this.gbRetakeTestInfo.TabStop = false;
             this.gbRetakeTestInfo.Text = "Retake Test Information";
@@ -357,7 +357,7 @@ namespace DVLD.Test.Controls
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(75)))), ((int)(((byte)(90)))));
-            this.label4.Location = new System.Drawing.Point(15, 38);
+            this.label4.Location = new System.Drawing.Point(15, 25);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(132, 25);
             this.label4.TabIndex = 198;
@@ -366,9 +366,9 @@ namespace DVLD.Test.Controls
             // pictureBox5
             // 
             this.pictureBox5.Image = global::DVLD.Properties.Resources.Number_32;
-            this.pictureBox5.Location = new System.Drawing.Point(125, 34);
+            this.pictureBox5.Location = new System.Drawing.Point(125, 21);
             this.pictureBox5.Name = "pictureBox5";
-            this.pictureBox5.Size = new System.Drawing.Size(24, 24);
+            this.pictureBox5.Size = new System.Drawing.Size(22, 22);
             this.pictureBox5.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox5.TabIndex = 200;
             this.pictureBox5.TabStop = false;
@@ -378,7 +378,7 @@ namespace DVLD.Test.Controls
             this.lblRetakeTestAppID.AutoSize = true;
             this.lblRetakeTestAppID.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.lblRetakeTestAppID.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(55)))), ((int)(((byte)(85)))));
-            this.lblRetakeTestAppID.Location = new System.Drawing.Point(158, 38);
+            this.lblRetakeTestAppID.Location = new System.Drawing.Point(155, 25);
             this.lblRetakeTestAppID.Name = "lblRetakeTestAppID";
             this.lblRetakeTestAppID.Size = new System.Drawing.Size(42, 25);
             this.lblRetakeTestAppID.TabIndex = 199;
@@ -389,7 +389,7 @@ namespace DVLD.Test.Controls
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.label7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(75)))), ((int)(((byte)(90)))));
-            this.label7.Location = new System.Drawing.Point(15, 76);
+            this.label7.Location = new System.Drawing.Point(15, 55);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(158, 25);
             this.label7.TabIndex = 201;
@@ -398,9 +398,9 @@ namespace DVLD.Test.Controls
             // pictureBox6
             // 
             this.pictureBox6.Image = global::DVLD.Properties.Resources.money_32;
-            this.pictureBox6.Location = new System.Drawing.Point(125, 72);
+            this.pictureBox6.Location = new System.Drawing.Point(125, 51);
             this.pictureBox6.Name = "pictureBox6";
-            this.pictureBox6.Size = new System.Drawing.Size(24, 24);
+            this.pictureBox6.Size = new System.Drawing.Size(22, 22);
             this.pictureBox6.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox6.TabIndex = 202;
             this.pictureBox6.TabStop = false;
@@ -410,7 +410,7 @@ namespace DVLD.Test.Controls
             this.lblRetakeAppFees.AutoSize = true;
             this.lblRetakeAppFees.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.lblRetakeAppFees.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(55)))), ((int)(((byte)(85)))));
-            this.lblRetakeAppFees.Location = new System.Drawing.Point(158, 76);
+            this.lblRetakeAppFees.Location = new System.Drawing.Point(155, 55);
             this.lblRetakeAppFees.Name = "lblRetakeAppFees";
             this.lblRetakeAppFees.Size = new System.Drawing.Size(59, 25);
             this.lblRetakeAppFees.TabIndex = 203;
@@ -421,7 +421,7 @@ namespace DVLD.Test.Controls
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.label9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(75)))), ((int)(((byte)(90)))));
-            this.label9.Location = new System.Drawing.Point(280, 38);
+            this.label9.Location = new System.Drawing.Point(270, 25);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(101, 25);
             this.label9.TabIndex = 204;
@@ -430,9 +430,9 @@ namespace DVLD.Test.Controls
             // pictureBox9
             // 
             this.pictureBox9.Image = global::DVLD.Properties.Resources.money_32;
-            this.pictureBox9.Location = new System.Drawing.Point(365, 34);
+            this.pictureBox9.Location = new System.Drawing.Point(355, 21);
             this.pictureBox9.Name = "pictureBox9";
-            this.pictureBox9.Size = new System.Drawing.Size(24, 24);
+            this.pictureBox9.Size = new System.Drawing.Size(22, 22);
             this.pictureBox9.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox9.TabIndex = 205;
             this.pictureBox9.TabStop = false;
@@ -442,7 +442,7 @@ namespace DVLD.Test.Controls
             this.lblTotalFees.AutoSize = true;
             this.lblTotalFees.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lblTotalFees.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(55)))), ((int)(((byte)(85)))));
-            this.lblTotalFees.Location = new System.Drawing.Point(397, 37);
+            this.lblTotalFees.Location = new System.Drawing.Point(387, 24);
             this.lblTotalFees.Name = "lblTotalFees";
             this.lblTotalFees.Size = new System.Drawing.Size(68, 30);
             this.lblTotalFees.TabIndex = 206;
@@ -459,10 +459,10 @@ namespace DVLD.Test.Controls
             this.btnSave.ForeColor = System.Drawing.Color.White;
             this.btnSave.Image = global::DVLD.Properties.Resources.Save_32;
             this.btnSave.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnSave.Location = new System.Drawing.Point(363, 650);
+            this.btnSave.Location = new System.Drawing.Point(363, 435);
             this.btnSave.Name = "btnSave";
             this.btnSave.Padding = new System.Windows.Forms.Padding(8, 0, 8, 0);
-            this.btnSave.Size = new System.Drawing.Size(142, 38);
+            this.btnSave.Size = new System.Drawing.Size(142, 34);
             this.btnSave.TabIndex = 166;
             this.btnSave.Text = "Save";
             this.btnSave.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -477,7 +477,7 @@ namespace DVLD.Test.Controls
             this.Controls.Add(this.gbTestType);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.Name = "ctrlScheduleTest";
-            this.Size = new System.Drawing.Size(533, 722);
+            this.Size = new System.Drawing.Size(533, 500);
             this.gbTestType.ResumeLayout(false);
             this.gbTestType.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbTestTypeImage)).EndInit();

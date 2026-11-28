@@ -1,5 +1,4 @@
-﻿
-using DVLD.Test.Controls;
+﻿using DVLD.Test.Controls;
 using DVLD_Business;
 using System.Drawing;
 using System.Windows.Forms;
@@ -8,15 +7,8 @@ namespace DVLD.Test
 {
     partial class frmScheduleTest
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -34,20 +26,20 @@ namespace DVLD.Test
             this.ctrlScheduleTest1 = new DVLD.Test.Controls.ctrlScheduleTest();
             this.btnClose = new System.Windows.Forms.Button();
             this.SuspendLayout();
-            // 
+            //
             // ctrlScheduleTest1
-            // 
+            //
             this.ctrlScheduleTest1.BackColor = System.Drawing.Color.White;
             this.ctrlScheduleTest1.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.ctrlScheduleTest1.Location = new System.Drawing.Point(6, 8);
             this.ctrlScheduleTest1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.ctrlScheduleTest1.Name = "ctrlScheduleTest1";
-            this.ctrlScheduleTest1.Size = new System.Drawing.Size(533, 722);
+            this.ctrlScheduleTest1.Size = new System.Drawing.Size(533, 560);
             this.ctrlScheduleTest1.TabIndex = 0;
             this.ctrlScheduleTest1.TestTypeID = DVLD_Business.clsTestType.enTestType.VisionTest;
-            // 
+            //
             // btnClose
-            // 
+            //
             this.btnClose.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(50)))), ((int)(((byte)(80)))));
             this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnClose.FlatAppearance.BorderSize = 0;
@@ -58,7 +50,7 @@ namespace DVLD.Test
             this.btnClose.ForeColor = System.Drawing.Color.White;
             this.btnClose.Image = global::DVLD.Properties.Resources.Close_32;
             this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnClose.Location = new System.Drawing.Point(209, 742);
+            this.btnClose.Location = new System.Drawing.Point(209, 600);
             this.btnClose.Margin = new System.Windows.Forms.Padding(0);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(126, 36);
@@ -67,14 +59,14 @@ namespace DVLD.Test
             this.btnClose.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnClose.UseVisualStyleBackColor = false;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
-            // 
+            //
             // frmScheduleTest
-            // 
+            //
             this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.btnClose;
-            this.ClientSize = new System.Drawing.Size(545, 786);
+            this.ClientSize = new System.Drawing.Size(545, 645);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.ctrlScheduleTest1);
             this.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -87,7 +79,6 @@ namespace DVLD.Test
             this.Text = "Schedule Test";
             this.Load += new System.EventHandler(this.frmScheduleTest_Load);
             this.ResumeLayout(false);
-
         }
 
         #endregion

@@ -83,7 +83,7 @@ namespace DVLD.Test
             this.lblRecordsCount.AutoSize = true;
             this.lblRecordsCount.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.lblRecordsCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(75)))), ((int)(((byte)(85)))), ((int)(((byte)(100)))));
-            this.lblRecordsCount.Location = new System.Drawing.Point(118, 742);
+            this.lblRecordsCount.Location = new System.Drawing.Point(118, 615);
             this.lblRecordsCount.Name = "lblRecordsCount";
             this.lblRecordsCount.Size = new System.Drawing.Size(30, 28);
             this.lblRecordsCount.TabIndex = 131;
@@ -94,7 +94,7 @@ namespace DVLD.Test
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(50)))), ((int)(((byte)(80)))));
-            this.label2.Location = new System.Drawing.Point(20, 742);
+            this.label2.Location = new System.Drawing.Point(20, 615);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(110, 28);
             this.label2.TabIndex = 130;
@@ -134,7 +134,7 @@ namespace DVLD.Test
             this.dgvLicenseTestAppointments.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
             this.dgvLicenseTestAppointments.EnableHeadersVisualStyles = false;
             this.dgvLicenseTestAppointments.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(234)))), ((int)(((byte)(240)))));
-            this.dgvLicenseTestAppointments.Location = new System.Drawing.Point(20, 571);
+            this.dgvLicenseTestAppointments.Location = new System.Drawing.Point(20, 465);
             this.dgvLicenseTestAppointments.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.dgvLicenseTestAppointments.MultiSelect = false;
             this.dgvLicenseTestAppointments.Name = "dgvLicenseTestAppointments";
@@ -151,7 +151,7 @@ namespace DVLD.Test
             this.dgvLicenseTestAppointments.RowHeadersWidth = 62;
             this.dgvLicenseTestAppointments.RowTemplate.Height = 35;
             this.dgvLicenseTestAppointments.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvLicenseTestAppointments.Size = new System.Drawing.Size(887, 161);
+            this.dgvLicenseTestAppointments.Size = new System.Drawing.Size(887, 120);
             this.dgvLicenseTestAppointments.TabIndex = 129;
             this.dgvLicenseTestAppointments.TabStop = false;
             // 
@@ -159,9 +159,9 @@ namespace DVLD.Test
             // 
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 22F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(50)))), ((int)(((byte)(80)))));
-            this.lblTitle.Location = new System.Drawing.Point(190, 112);
+            this.lblTitle.Location = new System.Drawing.Point(190, 95);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(546, 43);
+            this.lblTitle.Size = new System.Drawing.Size(546, 40);
             this.lblTitle.TabIndex = 133;
             this.lblTitle.Text = "Vision Test Appointments";
             this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -171,7 +171,7 @@ namespace DVLD.Test
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(50)))), ((int)(((byte)(80)))));
-            this.label1.Location = new System.Drawing.Point(20, 535);
+            this.label1.Location = new System.Drawing.Point(20, 435);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(167, 30);
             this.label1.TabIndex = 135;
@@ -190,7 +190,7 @@ namespace DVLD.Test
             this.btnClose.ForeColor = System.Drawing.Color.White;
             this.btnClose.Image = global::DVLD.Properties.Resources.Close_32;
             this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnClose.Location = new System.Drawing.Point(772, 738);
+            this.btnClose.Location = new System.Drawing.Point(772, 612);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(135, 36);
             this.btnClose.TabIndex = 128;
@@ -204,9 +204,9 @@ namespace DVLD.Test
             this.pbTestTypeImage.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.pbTestTypeImage.Image = global::DVLD.Properties.Resources.Vision_512;
             this.pbTestTypeImage.InitialImage = null;
-            this.pbTestTypeImage.Location = new System.Drawing.Point(407, 12);
+            this.pbTestTypeImage.Location = new System.Drawing.Point(407, 8);
             this.pbTestTypeImage.Name = "pbTestTypeImage";
-            this.pbTestTypeImage.Size = new System.Drawing.Size(112, 102);
+            this.pbTestTypeImage.Size = new System.Drawing.Size(100, 88);
             this.pbTestTypeImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pbTestTypeImage.TabIndex = 132;
             this.pbTestTypeImage.TabStop = false;
@@ -217,7 +217,7 @@ namespace DVLD.Test
             this.btnAddNewAppointment.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(240)))), ((int)(((byte)(247)))));
             this.btnAddNewAppointment.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAddNewAppointment.Image = global::DVLD.Properties.Resources.AddAppointment_32;
-            this.btnAddNewAppointment.Location = new System.Drawing.Point(858, 530);
+            this.btnAddNewAppointment.Location = new System.Drawing.Point(858, 430);
             this.btnAddNewAppointment.Name = "btnAddNewAppointment";
             this.btnAddNewAppointment.Size = new System.Drawing.Size(49, 36);
             this.btnAddNewAppointment.TabIndex = 137;
@@ -228,10 +228,10 @@ namespace DVLD.Test
             // 
             this.ctrlDrivingLicenseApplicationInfo1.BackColor = System.Drawing.Color.White;
             this.ctrlDrivingLicenseApplicationInfo1.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ctrlDrivingLicenseApplicationInfo1.Location = new System.Drawing.Point(13, 158);
+            this.ctrlDrivingLicenseApplicationInfo1.Location = new System.Drawing.Point(13, 145);
             this.ctrlDrivingLicenseApplicationInfo1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.ctrlDrivingLicenseApplicationInfo1.Name = "ctrlDrivingLicenseApplicationInfo1";
-            this.ctrlDrivingLicenseApplicationInfo1.Size = new System.Drawing.Size(909, 365);
+            this.ctrlDrivingLicenseApplicationInfo1.Size = new System.Drawing.Size(909, 280);
             this.ctrlDrivingLicenseApplicationInfo1.TabIndex = 134;
             // 
             // frmListTestAppointments
@@ -239,7 +239,7 @@ namespace DVLD.Test
             this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(926, 789);
+            this.ClientSize = new System.Drawing.Size(926, 660);
             this.Controls.Add(this.btnAddNewAppointment);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.lblTitle);
