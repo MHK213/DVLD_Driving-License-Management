@@ -178,7 +178,9 @@ namespace DVLD.Applications.Local_Driving_License
 
         private void issueDrivingLicenseFirstTimeToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmIssueDriverLicenseFirstTime frm = new frmIssueDriverLicenseFirstTime();
+            int localDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
+
+            frmIssueDriverLicenseFirstTime frm = new frmIssueDriverLicenseFirstTime(localDrivingLicenseApplicationID);
             frm.ShowDialog();
 
             _RefreshLocalDrivingLicenseApplicationsList();

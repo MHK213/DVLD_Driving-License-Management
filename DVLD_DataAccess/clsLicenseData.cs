@@ -58,14 +58,14 @@ namespace DVLD_DataAccess
         }
 
         public static int AddNewLicense(int applicationID, int driverID, int licenseClass, DateTime issueDate, DateTime expirationDate, string notes, decimal paidFees, bool isActive, byte issueReason, 
-            int createdByUser)
+            int createdByUserID)
         {
             int licenseID = -1;
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"INSERT INTO Licenses (ApplicationID, DriverID, LicenseClass, IssueDate, ExpirationDate, Notes, PaidFees, IsActive, IssueReason, CreatedByUser)
-                                VALUES (@ApplicationID, @DriverID, @LicenseClass, @IssueDate, @ExpirationDate, @Notes, @PaidFees, @IsActive, @IssueReason, @CreatedByUser)
+            string query = @"INSERT INTO Licenses (ApplicationID, DriverID, LicenseClass, IssueDate, ExpirationDate, Notes, PaidFees, IsActive, IssueReason, CreatedByUserID)
+                                VALUES (@ApplicationID, @DriverID, @LicenseClass, @IssueDate, @ExpirationDate, @Notes, @PaidFees, @IsActive, @IssueReason, @CreatedByUserID)
                              SELECT SCOPE_IDENTITY()";
 
             SqlCommand command = new SqlCommand(query, connection);
@@ -82,7 +82,7 @@ namespace DVLD_DataAccess
             command.Parameters.AddWithValue("@PaidFees", paidFees);
             command.Parameters.AddWithValue("@IsActive", isActive);
             command.Parameters.AddWithValue("@IssueReason", issueReason);
-            command.Parameters.AddWithValue("@CreatedByUser", createdByUser);
+            command.Parameters.AddWithValue("@CreatedByUserID", createdByUserID);
 
             try
             {
@@ -92,7 +92,11 @@ namespace DVLD_DataAccess
 
                 if (result != null && int.TryParse(result.ToString(), out int insertedID)) licenseID = insertedID;
             }
-            catch { }
+            catch (Exception ex) 
+            {
+                System.Diagnostics.Debug.WriteLine(ex.ToString());
+                throw;
+            }
             finally
             {
                 connection.Close();
