@@ -1,4 +1,5 @@
-﻿using DVLD.Test;
+﻿using DVLD.Licenses.Local_Licenses;
+using DVLD.Test;
 using DVLD_Business;
 using System;
 using System.ComponentModel;
@@ -177,7 +178,10 @@ namespace DVLD.Applications.Local_Driving_License
 
         private void issueDrivingLicenseFirstTimeToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            frmIssueDriverLicenseFirstTime frm = new frmIssueDriverLicenseFirstTime();
+            frm.ShowDialog();
 
+            _RefreshLocalDrivingLicenseApplicationsList();
         }
 
         private void showLicenseToolStripMenuItem_Click(object sender, EventArgs e)

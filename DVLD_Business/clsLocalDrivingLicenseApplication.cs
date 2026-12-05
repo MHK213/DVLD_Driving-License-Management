@@ -219,7 +219,7 @@ namespace DVLD_Business
             return clsTest.PassedAllTests(localDrivingLicenseApplicationID);
         }
 
-        public int IssueLicenseForTheFirtTime(int createdByUserID, string notes)
+        public int IssueLicenseForTheFirstTime(int createdByUserID, string notes)
         {
             int driverID = -1;
 
