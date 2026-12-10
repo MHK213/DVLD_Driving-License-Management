@@ -7,7 +7,7 @@ namespace DVLD_DataAccess
     public class clsLicenseData
     {
         public static bool GetLicenseInfoByLicenseID(int licenseID, ref int applicationID, ref int driverID, ref int licenseClass, ref DateTime issueDate, ref DateTime expirationDate, ref string notes,
-            ref decimal paidFees, ref bool isActive, ref byte issueReason, ref int createdByUser)
+            ref decimal paidFees, ref bool isActive, ref byte issueReason, ref int createdByUserID)
         {
             bool isFound = false;
 
@@ -39,7 +39,7 @@ namespace DVLD_DataAccess
                     paidFees = (decimal)reader["PaidFees"];
                     isActive = (bool)reader["IsActive"];
                     issueReason = (byte)reader["IssueReason"];
-                    createdByUser = (int)reader["CreatedByUser"];
+                    createdByUserID = (int)reader["CreatedByUserID"];
 
                 }
 

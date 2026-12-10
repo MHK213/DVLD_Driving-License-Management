@@ -188,7 +188,17 @@ namespace DVLD.Applications.Local_Driving_License
 
         private void showLicenseToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            int localDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
 
+            clsLocalDrivingLicenseApplication localDrivingLicenseApplication = 
+                clsLocalDrivingLicenseApplication.FindByLocalDrivingAppLicenseID(localDrivingLicenseApplicationID);
+
+            int licenseID = localDrivingLicenseApplication.GetActiveLicenseID();
+
+            frmShowLicenseInfo frm = new frmShowLicenseInfo(licenseID);
+            frm.ShowDialog();
+
+            _RefreshLocalDrivingLicenseApplicationsList();
         }
 
         private void cmsApplications_Opening(object sender, CancelEventArgs e)
