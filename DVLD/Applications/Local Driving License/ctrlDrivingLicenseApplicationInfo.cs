@@ -1,4 +1,5 @@
-﻿using DVLD_Business;
+﻿using DVLD.Licenses.Local_Licenses;
+using DVLD_Business;
 using System.Windows.Forms;
 
 namespace DVLD.Applications.Local_Driving_License
@@ -44,12 +45,14 @@ namespace DVLD.Applications.Local_Driving_License
 
             ctrlApplicationBasicInfo1.LoadApplicationInfo(_LocalDrivingLicenseApplicationInfo.ApplicationID);
 
+            _LicenseID = _LocalDrivingLicenseApplicationInfo.GetActiveLicenseID();
             llShowLicenceInfo.Enabled = (_LicenseID != -1);
         }
 
         private void llShowLicenceInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-
+            frmShowLicenseInfo frm = new frmShowLicenseInfo(_LicenseID);
+            frm.ShowDialog();
         }
 
         public void LoadApplicationInfoByLocalDrivingAppID(int localDrivingLicenseApplicationID)
