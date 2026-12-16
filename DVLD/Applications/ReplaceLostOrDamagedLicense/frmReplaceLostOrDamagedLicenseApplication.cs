@@ -1,4 +1,5 @@
 ﻿using DVLD.GlobalClass;
+using DVLD.Licenses;
 using DVLD.Licenses.Local_Licenses;
 using DVLD_Business;
 using System;
@@ -119,7 +120,8 @@ namespace DVLD.Applications.ReplaceLostOrDamagedLicense
 
         private void llShowLicenseHistory_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-
+            frmShowPersonLicenseHistory frm = new frmShowPersonLicenseHistory(ctrlDriverLicenseInfoWithFilter1.SelectedLicense.DriverInfo.PersonID);
+            frm.ShowDialog();
         }
     }
 }
