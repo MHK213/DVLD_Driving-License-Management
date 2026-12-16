@@ -536,6 +536,7 @@
             this.llShowLicenseHistory.TabIndex = 181;
             this.llShowLicenseHistory.TabStop = true;
             this.llShowLicenseHistory.Text = "Show Licenses History";
+            this.llShowLicenseHistory.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.llShowLicenseHistory_LinkClicked);
             // 
             // ctrlDriverLicenseInfoWithFilter1
             // 
