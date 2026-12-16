@@ -1,4 +1,5 @@
-﻿using DVLD.People;
+﻿using DVLD.Licenses;
+using DVLD.People;
 using DVLD_Business;
 using System;
 using System.Data;
@@ -141,7 +142,10 @@ namespace DVLD.Drivers
 
         private void showPersonLicenseHistoryToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Not implemented yet.");
+            frmShowPersonLicenseHistory frm = new frmShowPersonLicenseHistory((int)dgvDrivers.SelectedRows[0].Cells["PersonID"].Value);
+            frm.ShowDialog();
+
+            _RefreshDriversList();
         }
     }
 }
