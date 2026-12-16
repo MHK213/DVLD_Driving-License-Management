@@ -1,4 +1,5 @@
-﻿using DVLD.Licenses.Local_Licenses;
+﻿using DVLD.Licenses;
+using DVLD.Licenses.Local_Licenses;
 using DVLD.Test;
 using DVLD_Business;
 using System;
@@ -278,7 +279,14 @@ namespace DVLD.Applications.Local_Driving_License
 
         private void showPersonLicenseHistoryToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            int localDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
+            clsLocalDrivingLicenseApplication localDrivingLicenseApplication = clsLocalDrivingLicenseApplication.FindByLocalDrivingAppLicenseID(localDrivingLicenseApplicationID);
 
+            if (localDrivingLicenseApplication != null)
+            {
+                frmShowPersonLicenseHistory frm = new frmShowPersonLicenseHistory(localDrivingLicenseApplication.ApplicantPersonID);
+                frm.ShowDialog();
+            }
         }
 
         private void btnClose_Click(object sender, EventArgs e)
