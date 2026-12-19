@@ -10,6 +10,7 @@ namespace DVLD.Licenses.Detain_Licenses
     public partial class frmDetainLicenseApplication : Form
     {
         private int _SelectedLicenseID = -1;
+        private int _DetainID = -1;
 
         public frmDetainLicenseApplication()
         {
@@ -66,11 +67,33 @@ namespace DVLD.Licenses.Detain_Licenses
 
         private void btnDetain_Click(object sender, EventArgs e)
         {
+            if(!ValidateChildren())
+            {
+                MessageBox.Show("Please correct the errors before proceeding.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
             if (MessageBox.Show("Are you sure you want to detain this license?", "Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
             {
                 return;
             }
 
+            llShowLicenseInfo.Enabled = true;
+
+            _DetainID = ctrlDriverLicenseInfoWithFilter1.SelectedLicense.Detain(Convert.ToDecimal(txtFineFees.Text.Trim()), clsGlobal.CurrentUser.UserID);
+
+            if(_DetainID == -1)
+            {
+                MessageBox.Show("Failed to detain license.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            lblDetainID.Text = _DetainID.ToString();
+            MessageBox.Show($"License detained successfully with ID: {_DetainID}.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            ctrlDriverLicenseInfoWithFilter1.FilterEnabled = false;
+            txtFineFees.Enabled = false;
+            btnDetain.Enabled = false;
             llShowLicenseInfo.Enabled = true;
         }
 

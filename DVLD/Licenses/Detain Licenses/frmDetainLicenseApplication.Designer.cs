@@ -63,7 +63,7 @@ namespace DVLD.Licenses.Detain_Licenses
             this.btnClose.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
             this.btnClose.Image = global::DVLD.Properties.Resources.Close_32;
             this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnClose.Location = new System.Drawing.Point(612, 639);
+            this.btnClose.Location = new System.Drawing.Point(616, 602);
             this.btnClose.Name = "btnClose";
             this.btnClose.Padding = new System.Windows.Forms.Padding(8, 0, 4, 0);
             this.btnClose.Size = new System.Drawing.Size(125, 42);
@@ -121,7 +121,7 @@ namespace DVLD.Licenses.Detain_Licenses
             this.llShowLicenseInfo.Enabled = false;
             this.llShowLicenseInfo.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Underline);
             this.llShowLicenseInfo.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(78)))), ((int)(((byte)(121)))));
-            this.llShowLicenseInfo.Location = new System.Drawing.Point(12, 667);
+            this.llShowLicenseInfo.Location = new System.Drawing.Point(28, 626);
             this.llShowLicenseInfo.Name = "llShowLicenseInfo";
             this.llShowLicenseInfo.Size = new System.Drawing.Size(163, 25);
             this.llShowLicenseInfo.TabIndex = 184;
@@ -140,7 +140,7 @@ namespace DVLD.Licenses.Detain_Licenses
             this.btnDetain.ForeColor = System.Drawing.Color.White;
             this.btnDetain.Image = global::DVLD.Properties.Resources.International_32;
             this.btnDetain.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnDetain.Location = new System.Drawing.Point(749, 639);
+            this.btnDetain.Location = new System.Drawing.Point(753, 602);
             this.btnDetain.Name = "btnDetain";
             this.btnDetain.Padding = new System.Windows.Forms.Padding(8, 0, 4, 0);
             this.btnDetain.Size = new System.Drawing.Size(135, 42);
@@ -252,7 +252,7 @@ namespace DVLD.Licenses.Detain_Licenses
             this.llShowLicenseHistory.Enabled = false;
             this.llShowLicenseHistory.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Underline);
             this.llShowLicenseHistory.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(78)))), ((int)(((byte)(121)))));
-            this.llShowLicenseHistory.Location = new System.Drawing.Point(12, 643);
+            this.llShowLicenseHistory.Location = new System.Drawing.Point(28, 602);
             this.llShowLicenseHistory.Name = "llShowLicenseHistory";
             this.llShowLicenseHistory.Size = new System.Drawing.Size(189, 25);
             this.llShowLicenseHistory.TabIndex = 183;
@@ -279,7 +279,7 @@ namespace DVLD.Licenses.Detain_Licenses
             this.gpDetain.Controls.Add(this.label4);
             this.gpDetain.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.gpDetain.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(78)))), ((int)(((byte)(121)))));
-            this.gpDetain.Location = new System.Drawing.Point(17, 462);
+            this.gpDetain.Location = new System.Drawing.Point(22, 433);
             this.gpDetain.Name = "gpDetain";
             this.gpDetain.Size = new System.Drawing.Size(874, 166);
             this.gpDetain.TabIndex = 180;
@@ -328,7 +328,7 @@ namespace DVLD.Licenses.Detain_Licenses
             this.ctrlDriverLicenseInfoWithFilter1.FilterEnabled = true;
             this.ctrlDriverLicenseInfoWithFilter1.Location = new System.Drawing.Point(10, 37);
             this.ctrlDriverLicenseInfoWithFilter1.Name = "ctrlDriverLicenseInfoWithFilter1";
-            this.ctrlDriverLicenseInfoWithFilter1.Size = new System.Drawing.Size(874, 419);
+            this.ctrlDriverLicenseInfoWithFilter1.Size = new System.Drawing.Size(783, 401);
             this.ctrlDriverLicenseInfoWithFilter1.TabIndex = 185;
             this.ctrlDriverLicenseInfoWithFilter1.OnLicenseSelected += new System.Action<int>(this.ctrlDriverLicenseInfoWithFilter1_OnLicenseSelected);
             // 
@@ -339,7 +339,7 @@ namespace DVLD.Licenses.Detain_Licenses
             this.AutoValidate = System.Windows.Forms.AutoValidate.EnableAllowFocusChange;
             this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.btnClose;
-            this.ClientSize = new System.Drawing.Size(900, 699);
+            this.ClientSize = new System.Drawing.Size(900, 651);
             this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.ctrlDriverLicenseInfoWithFilter1);
             this.Controls.Add(this.gpDetain);
