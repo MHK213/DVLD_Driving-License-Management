@@ -36,9 +36,9 @@ namespace DVLD_Business
 
         public clsDetainedLicense DetainedLicenseInfo { get; private set; }
 
-        public bool IsDetained()
+        public bool IsDetained
         {
-            return clsDetainedLicense.IsLicenseDetained(LicenseID);
+            get { return clsDetainedLicense.IsLicenseDetained(LicenseID); }
         }
 
         public clsLicense()

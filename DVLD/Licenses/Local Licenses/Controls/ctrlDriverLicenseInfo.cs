@@ -74,6 +74,8 @@ namespace DVLD.Licenses.Local_Licenses.Controls
             if(_License == null) 
             {
                 MessageBox.Show("No License Found", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                _LicenseID = -1;
+                
                 return;
             }
 
@@ -89,7 +91,7 @@ namespace DVLD.Licenses.Local_Licenses.Controls
             lblDateOfBirth.Text = _License.DriverInfo.PersonInfo.DateOfBirth.ToString("yyyy-MM-dd");
             lblDriverID.Text = _License.DriverID.ToString();
             lblExpirationDate.Text = _License.ExpirationDate.ToString("yyyy-MM-dd");
-            //lblIsDetained.Text = string.Empty;
+            lblIsDetained.Text = (_License.IsDetained) ? "Yes" : "No";
 
             _LoadPersonImage();
         }
