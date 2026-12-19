@@ -42,9 +42,9 @@ namespace DVLD.Licenses
             // 
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 22F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(78)))), ((int)(((byte)(121)))));
-            this.lblTitle.Location = new System.Drawing.Point(12, 12);
+            this.lblTitle.Location = new System.Drawing.Point(14, -3);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(1060, 48);
+            this.lblTitle.Size = new System.Drawing.Size(1060, 38);
             this.lblTitle.TabIndex = 129;
             this.lblTitle.Text = "Person License History";
             this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -75,7 +75,7 @@ namespace DVLD.Licenses
             this.btnClose.ForeColor = System.Drawing.Color.White;
             this.btnClose.Image = global::DVLD.Properties.Resources.Close_32;
             this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnClose.Location = new System.Drawing.Point(937, 843);
+            this.btnClose.Location = new System.Drawing.Point(939, 788);
             this.btnClose.Name = "btnClose";
             this.btnClose.Padding = new System.Windows.Forms.Padding(8, 0, 8, 0);
             this.btnClose.Size = new System.Drawing.Size(135, 40);
@@ -89,10 +89,10 @@ namespace DVLD.Licenses
             // 
             this.ctrlDriverLicenses1.BackColor = System.Drawing.Color.White;
             this.ctrlDriverLicenses1.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ctrlDriverLicenses1.Location = new System.Drawing.Point(12, 485);
+            this.ctrlDriverLicenses1.Location = new System.Drawing.Point(12, 409);
             this.ctrlDriverLicenses1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.ctrlDriverLicenses1.Name = "ctrlDriverLicenses1";
-            this.ctrlDriverLicenses1.Size = new System.Drawing.Size(1060, 342);
+            this.ctrlDriverLicenses1.Size = new System.Drawing.Size(1060, 397);
             this.ctrlDriverLicenses1.TabIndex = 2;
             // 
             // ctrlPersonCardWithFilter1
@@ -100,12 +100,12 @@ namespace DVLD.Licenses
             this.ctrlPersonCardWithFilter1.AutoValidate = System.Windows.Forms.AutoValidate.EnableAllowFocusChange;
             this.ctrlPersonCardWithFilter1.BackColor = System.Drawing.Color.White;
             this.ctrlPersonCardWithFilter1.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ctrlPersonCardWithFilter1.Location = new System.Drawing.Point(12, 75);
+            this.ctrlPersonCardWithFilter1.Location = new System.Drawing.Point(13, 40);
             this.ctrlPersonCardWithFilter1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.ctrlPersonCardWithFilter1.Name = "ctrlPersonCardWithFilter1";
             this.ctrlPersonCardWithFilter1.ShowAddPerson = true;
             this.ctrlPersonCardWithFilter1.ShowFilter = true;
-            this.ctrlPersonCardWithFilter1.Size = new System.Drawing.Size(1060, 399);
+            this.ctrlPersonCardWithFilter1.Size = new System.Drawing.Size(1060, 393);
             this.ctrlPersonCardWithFilter1.TabIndex = 132;
             this.ctrlPersonCardWithFilter1.OnPersonSelected += new System.Action<int>(this.ctrlPersonCardWithFilter1_OnPersonSelected);
             // 
@@ -115,7 +115,7 @@ namespace DVLD.Licenses
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.btnClose;
-            this.ClientSize = new System.Drawing.Size(1086, 895);
+            this.ClientSize = new System.Drawing.Size(1086, 820);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.ctrlDriverLicenses1);
             this.Controls.Add(this.ctrlPersonCardWithFilter1);

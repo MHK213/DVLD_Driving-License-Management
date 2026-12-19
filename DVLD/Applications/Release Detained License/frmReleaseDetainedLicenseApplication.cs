@@ -3,7 +3,6 @@ using DVLD.Licenses;
 using DVLD.Licenses.Local_Licenses;
 using DVLD_Business;
 using System;
-using System.ComponentModel;
 using System.Windows.Forms;
 
 namespace DVLD.Applications.Release_Detained_License
@@ -11,7 +10,6 @@ namespace DVLD.Applications.Release_Detained_License
     public partial class frmReleaseDetainedLicenseApplication : Form
     {
         private int _SelectedLicenseID = -1;
-        //private clsDetainedLicense _DetainedLicense;
 
         public frmReleaseDetainedLicenseApplication()
         {
@@ -43,13 +41,12 @@ namespace DVLD.Applications.Release_Detained_License
                 return;
             }
 
-            //_DetainedLicense = clsDetainedLicense.FindByLicenseID(_SelectedLicenseID);
-
-            //lblLicenseID.Text = _SelectedLicenseID.ToString();
-            //lblDetainID.Text = _DetainedLicense.DetainID.ToString();
-            //lblDetainDate.Text = _DetainedLicense.DetainDate.ToString("dd/MM/yyyy");
-            //lblFineFees.Text = _DetainedLicense.FineFees.ToString("N2");
-            //lblTotalFees.Text = (_DetainedLicense.FineFees + clsApplicationType.Find((int)clsApplications.enApplicationType.ReleaseDetainedDrivingLicsense).ApplicationFees).ToString("N2");
+            lblLicenseID.Text = _SelectedLicenseID.ToString();
+            lblDetainID.Text = ctrlDriverLicenseInfoWithFilter1.SelectedLicense.DetainedLicenseInfo.DetainID.ToString();
+            lblDetainDate.Text = ctrlDriverLicenseInfoWithFilter1.SelectedLicense.DetainedLicenseInfo.DetainDate.ToString("dd/MM/yyyy");
+            lblFineFees.Text = ctrlDriverLicenseInfoWithFilter1.SelectedLicense.DetainedLicenseInfo.FineFees.ToString("N2");
+            lblTotalFees.Text = 
+                (ctrlDriverLicenseInfoWithFilter1.SelectedLicense.DetainedLicenseInfo.FineFees + clsApplicationType.Find((int)clsApplications.enApplicationType.ReleaseDetainedDrivingLicsense).ApplicationFees).ToString("N2");
 
             llShowLicenseHistory.Enabled = true;
             btnRelease.Enabled = true;
@@ -62,7 +59,21 @@ namespace DVLD.Applications.Release_Detained_License
                 return;
             }
 
-            
+            int releaseApplicationID = -1;
+
+            if(!ctrlDriverLicenseInfoWithFilter1.SelectedLicense.ReleaseDetainedLicense(clsGlobal.CurrentUser.UserID, ref releaseApplicationID))
+            {
+                MessageBox.Show("Failed to release detained license, try again.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            MessageBox.Show("Detained License released Successfully ", "Detained License Released", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            lblApplicationID.Text = releaseApplicationID.ToString();
+
+            btnRelease.Enabled = false;
+            ctrlDriverLicenseInfoWithFilter1.FilterEnabled = false;
+            llShowLicenseInfo.Enabled = true;
         }
 
         private void llShowLicenseHistory_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)

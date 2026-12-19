@@ -167,10 +167,10 @@
             this.btnClose.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(55)))), ((int)(((byte)(72)))));
             this.btnClose.Image = global::DVLD.Properties.Resources.Close_32;
             this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnClose.Location = new System.Drawing.Point(614, 659);
+            this.btnClose.Location = new System.Drawing.Point(641, 625);
             this.btnClose.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(120, 38);
+            this.btnClose.Size = new System.Drawing.Size(108, 29);
             this.btnClose.TabIndex = 188;
             this.btnClose.Text = "Close";
             this.btnClose.UseVisualStyleBackColor = false;
@@ -185,9 +185,9 @@
             this.btnRelease.ForeColor = System.Drawing.Color.White;
             this.btnRelease.Image = global::DVLD.Properties.Resources.Release_Detained_License_32;
             this.btnRelease.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnRelease.Location = new System.Drawing.Point(744, 659);
+            this.btnRelease.Location = new System.Drawing.Point(771, 625);
             this.btnRelease.Name = "btnRelease";
-            this.btnRelease.Size = new System.Drawing.Size(120, 38);
+            this.btnRelease.Size = new System.Drawing.Size(108, 29);
             this.btnRelease.TabIndex = 189;
             this.btnRelease.Text = "Release";
             this.btnRelease.UseVisualStyleBackColor = false;
@@ -276,7 +276,7 @@
             // 
             this.llShowLicenseInfo.AutoSize = true;
             this.llShowLicenseInfo.Enabled = false;
-            this.llShowLicenseInfo.Location = new System.Drawing.Point(202, 656);
+            this.llShowLicenseInfo.Location = new System.Drawing.Point(205, 630);
             this.llShowLicenseInfo.Name = "llShowLicenseInfo";
             this.llShowLicenseInfo.Size = new System.Drawing.Size(174, 28);
             this.llShowLicenseInfo.TabIndex = 191;
@@ -311,7 +311,7 @@
             this.gpDetain.Controls.Add(this.lblDetainID);
             this.gpDetain.Controls.Add(this.label4);
             this.gpDetain.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.gpDetain.Location = new System.Drawing.Point(12, 469);
+            this.gpDetain.Location = new System.Drawing.Point(8, 441);
             this.gpDetain.Name = "gpDetain";
             this.gpDetain.Size = new System.Drawing.Size(871, 184);
             this.gpDetain.TabIndex = 187;
@@ -429,7 +429,7 @@
             // 
             this.llShowLicenseHistory.AutoSize = true;
             this.llShowLicenseHistory.Enabled = false;
-            this.llShowLicenseHistory.Location = new System.Drawing.Point(12, 656);
+            this.llShowLicenseHistory.Location = new System.Drawing.Point(15, 630);
             this.llShowLicenseHistory.Name = "llShowLicenseHistory";
             this.llShowLicenseHistory.Size = new System.Drawing.Size(203, 28);
             this.llShowLicenseHistory.TabIndex = 190;
@@ -444,7 +444,7 @@
             this.ctrlDriverLicenseInfoWithFilter1.Location = new System.Drawing.Point(10, 37);
             this.ctrlDriverLicenseInfoWithFilter1.Margin = new System.Windows.Forms.Padding(6, 8, 6, 8);
             this.ctrlDriverLicenseInfoWithFilter1.Name = "ctrlDriverLicenseInfoWithFilter1";
-            this.ctrlDriverLicenseInfoWithFilter1.Size = new System.Drawing.Size(871, 434);
+            this.ctrlDriverLicenseInfoWithFilter1.Size = new System.Drawing.Size(871, 410);
             this.ctrlDriverLicenseInfoWithFilter1.TabIndex = 192;
             this.ctrlDriverLicenseInfoWithFilter1.OnLicenseSelected += new System.Action<int>(this.ctrlDriverLicenseInfoWithFilter1_OnLicenseSelected);
             // 
@@ -454,7 +454,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoValidate = System.Windows.Forms.AutoValidate.EnableAllowFocusChange;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(891, 717);
+            this.ClientSize = new System.Drawing.Size(891, 662);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.btnRelease);
             this.Controls.Add(this.lblTitle);
