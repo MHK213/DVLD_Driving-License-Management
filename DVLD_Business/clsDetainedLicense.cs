@@ -10,11 +10,11 @@ namespace DVLD_Business
         public enMode Mode { get; private set; } = enMode.AddNew;
 
         public int DetainID { get; private set; }
-        public int LicenseID { get; private set; }
-        public DateTime DetainDate { get; private set; }
-        public decimal FineFees { get; private set; }
+        public int LicenseID { get; set; }
+        public DateTime DetainDate { get; set; }
+        public decimal FineFees { get; set; }
 
-        public int CreatedByUserID { get; private set; }
+        public int CreatedByUserID { get; set; }
         public clsUser CreatedByUserInfo { get; private set; }
 
         public bool IsReleased { get; private set; }
