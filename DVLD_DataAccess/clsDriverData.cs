@@ -10,38 +10,35 @@ namespace DVLD_DataAccess
         {
             bool isFound = false;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = "SELECT * FROM Drivers WHERE DriverID = @DriverID";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@DriverID", driverID);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
-                SqlDataReader reader = command.ExecuteReader();
+                string query = "SELECT * FROM Drivers WHERE DriverID = @DriverID";
 
-                if (reader.Read())
+                using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    isFound = true;
+                    command.Parameters.AddWithValue("@DriverID", driverID);
 
-                    personID = (int)reader["PersonID"];
-                    createdByUserID = (int)reader["CreatedByUserID"];
-                    createdDate = (DateTime)reader["CreatedDate"];
+                    try
+                    {
+                        connection.Open();
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                isFound = true;
 
+                                personID = (int)reader["PersonID"];
+                                createdByUserID = (int)reader["CreatedByUserID"];
+                                createdDate = (DateTime)reader["CreatedDate"];
+
+                            }
+                        }
+                    }
+                    catch
+                    {
+                        isFound = false;
+                    }
                 }
-
-                reader.Close();
-            }
-            catch
-            {
-                isFound = false;
-            }
-            finally
-            {
-                connection.Close();
             }
 
             return isFound;
@@ -51,38 +48,35 @@ namespace DVLD_DataAccess
         {
             bool isFound = false;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = "SELECT * FROM Drivers WHERE PersonID = @PersonID";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@PersonID", personID);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
-                SqlDataReader reader = command.ExecuteReader();
+                string query = "SELECT * FROM Drivers WHERE PersonID = @PersonID";
 
-                if (reader.Read())
+                using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    isFound = true;
+                    command.Parameters.AddWithValue("@PersonID", personID);
 
-                    driverID = (int)reader["DriverID"];
-                    createdByUserID = (int)reader["CreatedByUserID"];
-                    createdDate = (DateTime)reader["CreatedDate"];
+                    try
+                    {
+                        connection.Open();
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                isFound = true;
 
+                                driverID = (int)reader["DriverID"];
+                                createdByUserID = (int)reader["CreatedByUserID"];
+                                createdDate = (DateTime)reader["CreatedDate"];
+
+                            }
+                        }
+                    }
+                    catch
+                    {
+                        isFound = false;
+                    }
                 }
-
-                reader.Close();
-            }
-            catch
-            {
-                isFound = false;
-            }
-            finally
-            {
-                connection.Close();
             }
 
             return isFound;
@@ -92,30 +86,28 @@ namespace DVLD_DataAccess
         {
             int driverID = -1;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = @"INSERT INTO Drivers (PersonID, CreatedByUserID, CreatedDate)
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            {
+                string query = @"INSERT INTO Drivers (PersonID, CreatedByUserID, CreatedDate)
                                 VALUES (@PersonID, @CreatedByUserID, @CreatedDate)
                              SELECT SCOPE_IDENTITY()";
 
-            SqlCommand command = new SqlCommand(query, connection);
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@PersonID", personID);
+                    command.Parameters.AddWithValue("@CreatedByUserID", createdByUserID);
+                    command.Parameters.AddWithValue("@CreatedDate", DateTime.Now);
 
-            command.Parameters.AddWithValue("@PersonID", personID);
-            command.Parameters.AddWithValue("@CreatedByUserID", createdByUserID);
-            command.Parameters.AddWithValue("@CreatedDate", DateTime.Now);
+                    try
+                    {
+                        connection.Open();
 
-            try
-            {
-                connection.Open();
+                        object result = command.ExecuteScalar();
 
-                object result = command.ExecuteScalar();
-
-                if (result != null && int.TryParse(result.ToString(), out int insertedID)) driverID = insertedID;
-            }
-            catch {}
-            finally
-            {
-                connection.Close();
+                        if (result != null && int.TryParse(result.ToString(), out int insertedID)) driverID = insertedID;
+                    }
+                    catch { }
+                }
             }
 
             return driverID;
@@ -156,26 +148,23 @@ namespace DVLD_DataAccess
         {
             DataTable dt = new DataTable();
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = "SELECT * FROM Drivers_View ORDER BY FullName;";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
+                string query = "SELECT * FROM Drivers_View ORDER BY FullName;";
 
-                SqlDataReader reader = command.ExecuteReader();
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    try
+                    {
+                        connection.Open();
 
-                if (reader.HasRows) dt.Load(reader);
-
-                reader.Close();
-            }
-            catch { }
-            finally
-            {
-                connection.Close();
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.HasRows) dt.Load(reader);
+                        }
+                    }
+                    catch { }
+                }
             }
 
             return dt;

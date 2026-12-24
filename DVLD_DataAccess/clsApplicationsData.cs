@@ -6,51 +6,48 @@ namespace DVLD_DataAccess
 {
     public class clsApplicationsData
     {
-        public static bool GetApplicationInfoByApplicationID(int applicationID, ref int applicantPersonID, ref DateTime applicationDate, ref int applicationTypeID, 
+        public static bool GetApplicationInfoByApplicationID(int applicationID, ref int applicantPersonID, ref DateTime applicationDate, ref int applicationTypeID,
             ref byte applicationStatus, ref DateTime lastStatusDate, ref decimal paidFees, ref int createdByUserID)
         {
             bool isFound = false;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = "SELECT * FROM Applications WHERE ApplicationID = @ApplicationID";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@ApplicationID", applicationID);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
-                SqlDataReader reader = command.ExecuteReader();
+                string query = "SELECT * FROM Applications WHERE ApplicationID = @ApplicationID";
 
-                if (reader.Read())
+                using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    isFound = true;
+                    command.Parameters.AddWithValue("@ApplicationID", applicationID);
 
-                    applicantPersonID = (int)reader["ApplicantPersonID"];
-                    applicationDate = (DateTime)reader["ApplicationDate"];
-                    applicationTypeID = (int)reader["ApplicationTypeID"];
-                    applicationStatus = (byte)reader["ApplicationStatus"];
-                    lastStatusDate = (DateTime)reader["LastStatusDate"];
-                    paidFees = (decimal)reader["PaidFees"];
-                    createdByUserID = (int)reader["CreatedByUserID"];
+                    try
+                    {
+                        connection.Open();
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                isFound = true;
 
+                                applicantPersonID = (int)reader["ApplicantPersonID"];
+                                applicationDate = (DateTime)reader["ApplicationDate"];
+                                applicationTypeID = (int)reader["ApplicationTypeID"];
+                                applicationStatus = (byte)reader["ApplicationStatus"];
+                                lastStatusDate = (DateTime)reader["LastStatusDate"];
+                                paidFees = (decimal)reader["PaidFees"];
+                                createdByUserID = (int)reader["CreatedByUserID"];
+
+                            }
+                            else
+                            {
+                                isFound = false;
+                            }
+                        }
+                    }
+                    catch
+                    {
+                        isFound = false;
+                    }
                 }
-                else
-                {
-                    isFound = false;
-                }
-
-                reader.Close();
-            }
-            catch
-            {
-                isFound = false;
-            }
-            finally
-            {
-                connection.Close();
             }
 
             return isFound;
@@ -61,37 +58,35 @@ namespace DVLD_DataAccess
         {
             int applicationID = -1;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = @"INSERT INTO Applications (ApplicantPersonID, ApplicationDate, ApplicationTypeID, ApplicationStatus, LastStatusDate, PaidFees, CreatedByUserID)
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            {
+                string query = @"INSERT INTO Applications (ApplicantPersonID, ApplicationDate, ApplicationTypeID, ApplicationStatus, LastStatusDate, PaidFees, CreatedByUserID)
                                 VALUES (@ApplicantPersonID, @ApplicationDate, @ApplicationTypeID, @ApplicationStatus, @LastStatusDate, @PaidFees, @CreatedByUserID)
                                 SELECT SCOPE_IDENTITY()";
 
-            SqlCommand command = new SqlCommand(query, connection);
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@ApplicantPersonID", applicantPersonID);
+                    command.Parameters.AddWithValue("@ApplicationDate", applicationDate);
+                    command.Parameters.AddWithValue("@ApplicationTypeID", applicationTypeID);
+                    command.Parameters.AddWithValue("@ApplicationStatus", applicationStatus);
+                    command.Parameters.AddWithValue("@LastStatusDate", lastStatusDate);
+                    command.Parameters.AddWithValue("@PaidFees", paidFees);
+                    command.Parameters.AddWithValue("@CreatedByUserID", createdByUserID);
 
-            command.Parameters.AddWithValue("@ApplicantPersonID", applicantPersonID);
-            command.Parameters.AddWithValue("@ApplicationDate", applicationDate);
-            command.Parameters.AddWithValue("@ApplicationTypeID", applicationTypeID);
-            command.Parameters.AddWithValue("@ApplicationStatus", applicationStatus);
-            command.Parameters.AddWithValue("@LastStatusDate", lastStatusDate);
-            command.Parameters.AddWithValue("@PaidFees", paidFees);
-            command.Parameters.AddWithValue("@CreatedByUserID", createdByUserID);
+                    try
+                    {
+                        connection.Open();
 
-            try
-            {
-                connection.Open();
+                        object result = command.ExecuteScalar();
 
-                object result = command.ExecuteScalar();
+                        if (result != null && int.TryParse(result.ToString(), out int insertedID)) applicationID = insertedID;
+                    }
+                    catch
+                    {
 
-                if (result != null && int.TryParse(result.ToString(), out int insertedID)) applicationID = insertedID;
-            }
-            catch
-            {
-
-            }
-            finally
-            {
-                connection.Close();
+                    }
+                }
             }
 
             return applicationID;
@@ -103,9 +98,10 @@ namespace DVLD_DataAccess
         {
 
             int rowsAffected = 0;
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"Update  Applications  
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            {
+                string query = @"Update  Applications  
                             set ApplicantPersonID = @ApplicantPersonID,
                                 ApplicationDate = @ApplicationDate,
                                 ApplicationTypeID = @ApplicationTypeID,
@@ -115,33 +111,30 @@ namespace DVLD_DataAccess
                                 CreatedByUserID = @CreatedByUserID
                             where ApplicationID = @ApplicationID";
 
-            SqlCommand command = new SqlCommand(query, connection);
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@ApplicationID", applicationID);
+                    command.Parameters.AddWithValue("@ApplicantPersonID", applicantPersonID);
+                    command.Parameters.AddWithValue("@ApplicationDate", applicationDate);
+                    command.Parameters.AddWithValue("@ApplicationTypeID", applicationTypeID);
+                    command.Parameters.AddWithValue("@ApplicationStatus", applicationStatus);
+                    command.Parameters.AddWithValue("@LastStatusDate", lastStatusDate);
+                    command.Parameters.AddWithValue("@PaidFees", paidFees);
+                    command.Parameters.AddWithValue("@CreatedByUserID", createdByUserID);
 
-            command.Parameters.AddWithValue("@ApplicationID", applicationID);
-            command.Parameters.AddWithValue("@ApplicantPersonID", applicantPersonID);
-            command.Parameters.AddWithValue("@ApplicationDate", applicationDate);
-            command.Parameters.AddWithValue("@ApplicationTypeID", applicationTypeID);
-            command.Parameters.AddWithValue("@ApplicationStatus", applicationStatus);
-            command.Parameters.AddWithValue("@LastStatusDate", lastStatusDate);
-            command.Parameters.AddWithValue("@PaidFees", paidFees);
-            command.Parameters.AddWithValue("@CreatedByUserID", createdByUserID);
 
-            
-            try
-            {
-                connection.Open();
-                rowsAffected = command.ExecuteNonQuery();
+                    try
+                    {
+                        connection.Open();
+                        rowsAffected = command.ExecuteNonQuery();
 
-            }
-            catch
-            {
-                //Console.WriteLine("Error: " + ex.Message);
-                return false;
-            }
-
-            finally
-            {
-                connection.Close();
+                    }
+                    catch
+                    {
+                        //Console.WriteLine("Error: " + ex.Message);
+                        return false;
+                    }
+                }
             }
 
             return (rowsAffected > 0);
@@ -151,25 +144,23 @@ namespace DVLD_DataAccess
         {
             int rowsAffected = 0;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = @"DELETE FROM Applications
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            {
+                string query = @"DELETE FROM Applications
                             WHERE ApplicationID = @ApplicationID";
 
-            SqlCommand command = new SqlCommand(query, connection);
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@ApplicationID", applicationID);
 
-            command.Parameters.AddWithValue("@ApplicationID", applicationID);
+                    try
+                    {
+                        connection.Open();
 
-            try
-            {
-                connection.Open();
-
-                rowsAffected = command.ExecuteNonQuery();
-            }
-            catch { }
-            finally
-            {
-                connection.Close();
+                        rowsAffected = command.ExecuteNonQuery();
+                    }
+                    catch { }
+                }
             }
 
             return (rowsAffected > 0);
@@ -179,34 +170,32 @@ namespace DVLD_DataAccess
         {
             int activeApplicationID = -1;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = @"SELECT ApplicationID AS ActiveApplicationID 
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            {
+                string query = @"SELECT ApplicationID AS ActiveApplicationID 
                              FROM Applications
                              WHERE ApplicantPersonID = @ApplicantPersonID AND ApplicationStatus = 1 AND ApplicationTypeID = @ApplicationTypeID";
 
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@ApplicantPersonID", applicantPersonID);
-            command.Parameters.AddWithValue("@ApplicationTypeID", applicationTypeID);
-
-            try
-            {
-                connection.Open();
-                object result = command.ExecuteScalar();
-
-                if (result != null && int.TryParse(result.ToString(), out int applicationID))
+                using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    activeApplicationID = applicationID;
+                    command.Parameters.AddWithValue("@ApplicantPersonID", applicantPersonID);
+                    command.Parameters.AddWithValue("@ApplicationTypeID", applicationTypeID);
+
+                    try
+                    {
+                        connection.Open();
+                        object result = command.ExecuteScalar();
+
+                        if (result != null && int.TryParse(result.ToString(), out int applicationID))
+                        {
+                            activeApplicationID = applicationID;
+                        }
+                    }
+                    catch
+                    {
+                        return activeApplicationID;
+                    }
                 }
-            }
-            catch
-            {
-                return activeApplicationID;
-            }
-            finally
-            {
-                connection.Close();
             }
 
             return activeApplicationID;
@@ -221,28 +210,26 @@ namespace DVLD_DataAccess
         {
             bool isFound = false;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = "SELECT Found = 1 FROM Applications WHERE ApplicationID = @ApplicationID";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@ApplicationID", applicationID);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
-                object result = command.ExecuteScalar();
+                string query = "SELECT Found = 1 FROM Applications WHERE ApplicationID = @ApplicationID";
 
-                if (result != null) isFound = true;
-            }
-            catch
-            {
-                isFound = false;
-            }
-            finally
-            {
-                connection.Close();
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@ApplicationID", applicationID);
+
+                    try
+                    {
+                        connection.Open();
+                        object result = command.ExecuteScalar();
+
+                        if (result != null) isFound = true;
+                    }
+                    catch
+                    {
+                        isFound = false;
+                    }
+                }
             }
 
             return isFound;
@@ -252,38 +239,36 @@ namespace DVLD_DataAccess
         {
             int activeApplicationID = -1;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = @"SELECT A.ApplicationID AS ActiveApplicationID 
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            {
+                string query = @"SELECT A.ApplicationID AS ActiveApplicationID 
                              FROM Applications A
                              INNER JOIN LocalDrivingLicenseApplications L
                                 ON A.ApplicationID = L.ApplicationID
                              WHERE ApplicantPersonID = @ApplicantPersonID AND ApplicationStatus = 1 AND ApplicationTypeID = @ApplicationTypeID 
                                 AND L.LicenseClassID = @LicenseClassID";
 
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@ApplicantPersonID", applicantPersonID);
-            command.Parameters.AddWithValue("@ApplicationTypeID", applicationTypeID);
-            command.Parameters.AddWithValue("@LicenseClassID", licenseClassID);
-
-            try
-            {
-                connection.Open();
-                object result = command.ExecuteScalar();
-
-                if (result != null && int.TryParse(result.ToString(), out int applicationID))
+                using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    activeApplicationID = applicationID;
+                    command.Parameters.AddWithValue("@ApplicantPersonID", applicantPersonID);
+                    command.Parameters.AddWithValue("@ApplicationTypeID", applicationTypeID);
+                    command.Parameters.AddWithValue("@LicenseClassID", licenseClassID);
+
+                    try
+                    {
+                        connection.Open();
+                        object result = command.ExecuteScalar();
+
+                        if (result != null && int.TryParse(result.ToString(), out int applicationID))
+                        {
+                            activeApplicationID = applicationID;
+                        }
+                    }
+                    catch
+                    {
+                        return activeApplicationID;
+                    }
                 }
-            }
-            catch
-            {
-                return activeApplicationID;
-            }
-            finally
-            {
-                connection.Close();
             }
 
             return activeApplicationID;
@@ -293,29 +278,27 @@ namespace DVLD_DataAccess
         {
             int rowsAffected = 0;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = "UPDATE Applications SET ApplicationStatus = @ApplicationStatus, LastStatusDate = @LastStatusDate WHERE ApplicationID = @ApplicationID";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@ApplicationID", applicationID);
-            command.Parameters.AddWithValue("@ApplicationStatus", newStatus);
-            command.Parameters.AddWithValue("@LastStatusDate", DateTime.Now);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
+                string query = "UPDATE Applications SET ApplicationStatus = @ApplicationStatus, LastStatusDate = @LastStatusDate WHERE ApplicationID = @ApplicationID";
 
-                rowsAffected = command.ExecuteNonQuery();
-            }
-            catch
-            {
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@ApplicationID", applicationID);
+                    command.Parameters.AddWithValue("@ApplicationStatus", newStatus);
+                    command.Parameters.AddWithValue("@LastStatusDate", DateTime.Now);
 
-            }
-            finally
-            {
-                connection.Close();
+                    try
+                    {
+                        connection.Open();
+
+                        rowsAffected = command.ExecuteNonQuery();
+                    }
+                    catch
+                    {
+
+                    }
+                }
             }
 
             return (rowsAffected > 0);
@@ -325,28 +308,25 @@ namespace DVLD_DataAccess
         {
             DataTable dt = new DataTable();
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            {
 
-
-            string query = @"SELECT * FROM Applications
+                string query = @"SELECT * FROM Applications
                             ORDER BY ApplicationDate DESC;";
 
-            SqlCommand command = new SqlCommand(query, connection);
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    try
+                    {
+                        connection.Open();
 
-            try
-            {
-                connection.Open();
-
-                SqlDataReader reader = command.ExecuteReader();
-
-                if (reader.HasRows) dt.Load(reader);
-
-                reader.Close();
-            }
-            catch { }
-            finally
-            {
-                connection.Close();
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.HasRows) dt.Load(reader);
+                        }
+                    }
+                    catch { }
+                }
             }
 
             return dt;

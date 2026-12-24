@@ -11,60 +11,56 @@ namespace DVLD_DataAccess
         {
             bool isFound = false;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = "SELECT * FROM People WHERE PersonID = @PersonID";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@PersonID", personID);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
-                SqlDataReader reader = command.ExecuteReader();
+                string query = "SELECT * FROM People WHERE PersonID = @PersonID";
 
-                if (reader.Read())
+                using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    isFound = true;
+                    command.Parameters.AddWithValue("@PersonID", personID);
 
-                    nationalNo = (string)reader["NationalNo"];
-                    firstName = (string)reader["FirstName"];
-                    secondName = (string)reader["SecondName"];
+                    try
+                    {
+                        connection.Open();
 
-                    if (reader["ThirdName"] == DBNull.Value) thirdName = "";
-                    else thirdName = (string)reader["ThirdName"];
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                isFound = true;
 
-                    lastName = (string)reader["LastName"];
-                    dateOfBirth = (DateTime)reader["DateOfBirth"];
-                    gender = (byte)reader["Gendor"];
-                    address = (string)reader["Address"];
-                    phone = (string)reader["Phone"];
+                                nationalNo = (string)reader["NationalNo"];
+                                firstName = (string)reader["FirstName"];
+                                secondName = (string)reader["SecondName"];
 
-                    if (reader["Email"] == DBNull.Value) email = "";
-                    else email = (string)reader["Email"];
+                                if (reader["ThirdName"] == DBNull.Value) thirdName = "";
+                                else thirdName = (string)reader["ThirdName"];
 
+                                lastName = (string)reader["LastName"];
+                                dateOfBirth = (DateTime)reader["DateOfBirth"];
+                                gender = (byte)reader["Gendor"];
+                                address = (string)reader["Address"];
+                                phone = (string)reader["Phone"];
 
-                    nationalityCountryID = (int)reader["NationalityCountryID"];
+                                if (reader["Email"] == DBNull.Value) email = "";
+                                else email = (string)reader["Email"];
 
-                    if (reader["ImagePath"] == DBNull.Value) imagePath = "";
-                    else imagePath = (string)reader["ImagePath"];
+                                nationalityCountryID = (int)reader["NationalityCountryID"];
 
+                                if (reader["ImagePath"] == DBNull.Value) imagePath = "";
+                                else imagePath = (string)reader["ImagePath"];
+                            }
+                            else
+                            {
+                                isFound = false;
+                            }
+                        }
+                    }
+                    catch
+                    {
+                        isFound = false;
+                    }
                 }
-                else
-                {
-                    isFound = false;
-                }
-
-                reader.Close();
-            }
-            catch
-            {
-                isFound = false;
-            }
-            finally
-            {
-                connection.Close();
             }
 
             return isFound;
@@ -75,60 +71,56 @@ namespace DVLD_DataAccess
         {
             bool isFound = false;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = "SELECT * FROM People WHERE NationalNo = @NationalNo";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@NationalNo", nationalNo);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
-                SqlDataReader reader = command.ExecuteReader();
+                string query = "SELECT * FROM People WHERE NationalNo = @NationalNo";
 
-                if (reader.Read())
+                using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    isFound = true;
+                    command.Parameters.AddWithValue("@NationalNo", nationalNo);
 
-                    personID = (int)reader["PersonID"];
-                    firstName = (string)reader["FirstName"];
-                    secondName = (string)reader["SecondName"];
+                    try
+                    {
+                        connection.Open();
 
-                    if (reader["ThirdName"] == DBNull.Value) thirdName = "";
-                    else thirdName = (string)reader["ThirdName"];
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                isFound = true;
 
-                    lastName = (string)reader["LastName"];
-                    dateOfBirth = (DateTime)reader["DateOfBirth"];
-                    gender = (byte)reader["Gendor"];
-                    address = (string)reader["Address"];
-                    phone = (string)reader["Phone"];
+                                personID = (int)reader["PersonID"];
+                                firstName = (string)reader["FirstName"];
+                                secondName = (string)reader["SecondName"];
 
-                    if (reader["Email"] == DBNull.Value) email = "";
-                    else email = (string)reader["Email"];
+                                if (reader["ThirdName"] == DBNull.Value) thirdName = "";
+                                else thirdName = (string)reader["ThirdName"];
 
+                                lastName = (string)reader["LastName"];
+                                dateOfBirth = (DateTime)reader["DateOfBirth"];
+                                gender = (byte)reader["Gendor"];
+                                address = (string)reader["Address"];
+                                phone = (string)reader["Phone"];
 
-                    nationalityCountryID = (int)reader["NationalityCountryID"];
+                                if (reader["Email"] == DBNull.Value) email = "";
+                                else email = (string)reader["Email"];
 
-                    if (reader["ImagePath"] == DBNull.Value) imagePath = "";
-                    else imagePath = (string)reader["ImagePath"];
+                                nationalityCountryID = (int)reader["NationalityCountryID"];
 
+                                if (reader["ImagePath"] == DBNull.Value) imagePath = "";
+                                else imagePath = (string)reader["ImagePath"];
+                            }
+                            else
+                            {
+                                isFound = false;
+                            }
+                        }
+                    }
+                    catch
+                    {
+                        isFound = false;
+                    }
                 }
-                else
-                {
-                    isFound = false;
-                }
-
-                reader.Close();
-            }
-            catch
-            {
-                isFound = false;
-            }
-            finally
-            {
-                connection.Close();
             }
 
             return isFound;
@@ -139,52 +131,57 @@ namespace DVLD_DataAccess
         {
             int PersonID = -1;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = @"INSERT INTO People (NationalNo, FirstName, SecondName, ThirdName, LastName, DateOfBirth, Gendor, Address, Phone, Email, NationalityCountryID, 
-                                ImagePath)
-                                VALUES (@NationalNo, @FirstName, @SecondName, @ThirdName, @LastName, @DateOfBirth, @Gendor, @Address, @Phone, @Email, @NationalityCountryID, 
-                                @ImagePath)
-                                SELECT SCOPE_IDENTITY()";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@NationalNo", nationalNo);
-            command.Parameters.AddWithValue("@FirstName", firstName);
-            command.Parameters.AddWithValue("@SecondName", secondName);
-
-            if (string.IsNullOrEmpty(thirdName) || thirdName.ToUpper() == "NULL") command.Parameters.AddWithValue("@ThirdName", DBNull.Value);
-            else command.Parameters.AddWithValue("@ThirdName", thirdName);
-
-            command.Parameters.AddWithValue("@LastName", lastName);
-            command.Parameters.AddWithValue("@DateOfBirth", dateOfBirth);
-            command.Parameters.AddWithValue("@Gendor", gender);
-            command.Parameters.AddWithValue("@Address", address);
-            command.Parameters.AddWithValue("@Phone", phone);
-
-            if (string.IsNullOrEmpty(email) || email.ToUpper() == "NULL") command.Parameters.AddWithValue("@Email", DBNull.Value);
-            else command.Parameters.AddWithValue("@Email", email);
-
-            command.Parameters.AddWithValue("@NationalityCountryID", nationalityCountryID);
-
-            if (string.IsNullOrEmpty(imagePath) || imagePath.ToUpper() == "NULL") command.Parameters.AddWithValue("@ImagePath", DBNull.Value);
-            else command.Parameters.AddWithValue("@ImagePath", imagePath);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
+                string query = @"INSERT INTO People (NationalNo, FirstName, SecondName, ThirdName, LastName, DateOfBirth, Gendor, Address, Phone, Email, NationalityCountryID, 
+                                 ImagePath)
+                                 VALUES (@NationalNo, @FirstName, @SecondName, @ThirdName, @LastName, @DateOfBirth, @Gendor, @Address, @Phone, @Email, @NationalityCountryID, 
+                                 @ImagePath)
+                                 SELECT SCOPE_IDENTITY()";
 
-                object result = command.ExecuteScalar();
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@NationalNo", nationalNo);
+                    command.Parameters.AddWithValue("@FirstName", firstName);
+                    command.Parameters.AddWithValue("@SecondName", secondName);
 
-                if (result != null && int.TryParse(result.ToString(), out int insertedID)) PersonID = insertedID;
-            }
-            catch
-            {
+                    if (string.IsNullOrEmpty(thirdName) || thirdName.ToUpper() == "NULL")
+                        command.Parameters.AddWithValue("@ThirdName", DBNull.Value);
+                    else
+                        command.Parameters.AddWithValue("@ThirdName", thirdName);
 
-            }
-            finally
-            {
-                connection.Close();
+                    command.Parameters.AddWithValue("@LastName", lastName);
+                    command.Parameters.AddWithValue("@DateOfBirth", dateOfBirth);
+                    command.Parameters.AddWithValue("@Gendor", gender);
+                    command.Parameters.AddWithValue("@Address", address);
+                    command.Parameters.AddWithValue("@Phone", phone);
+
+                    if (string.IsNullOrEmpty(email) || email.ToUpper() == "NULL")
+                        command.Parameters.AddWithValue("@Email", DBNull.Value);
+                    else
+                        command.Parameters.AddWithValue("@Email", email);
+
+                    command.Parameters.AddWithValue("@NationalityCountryID", nationalityCountryID);
+
+                    if (string.IsNullOrEmpty(imagePath) || imagePath.ToUpper() == "NULL")
+                        command.Parameters.AddWithValue("@ImagePath", DBNull.Value);
+                    else
+                        command.Parameters.AddWithValue("@ImagePath", imagePath);
+
+                    try
+                    {
+                        connection.Open();
+
+                        object result = command.ExecuteScalar();
+
+                        if (result != null && int.TryParse(result.ToString(), out int insertedID))
+                            PersonID = insertedID;
+                    }
+                    catch
+                    {
+
+                    }
+                }
             }
 
             return PersonID;
@@ -195,50 +192,54 @@ namespace DVLD_DataAccess
         {
             int rowsAffected = 0;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = @"UPDATE People SET NationalNo = @NationalNo, FirstName = @FirstName, SecondName = @SecondName, ThirdName = @ThirdName, LastName = @LastName, 
-                            DateOfBirth = @DateOfBirth, Gendor = @Gendor, Address = @Address, Phone = @Phone, Email = @Email, NationalityCountryID = @NationalityCountryID, 
-                            ImagePath = @ImagePath 
-                            WHERE PersonID = @PersonID";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@PersonID", personID);
-            command.Parameters.AddWithValue("@NationalNo", nationalNo);
-            command.Parameters.AddWithValue("@FirstName", firstName);
-            command.Parameters.AddWithValue("@SecondName", secondName);
-
-            if (string.IsNullOrEmpty(thirdName) || thirdName.ToUpper() == "NULL") command.Parameters.AddWithValue("@ThirdName", DBNull.Value);
-            else command.Parameters.AddWithValue("@ThirdName", thirdName);
-
-            command.Parameters.AddWithValue("@LastName", lastName);
-            command.Parameters.AddWithValue("@DateOfBirth", dateOfBirth);
-            command.Parameters.AddWithValue("@Gendor", gender);
-            command.Parameters.AddWithValue("@Address", address);
-            command.Parameters.AddWithValue("@Phone", phone);
-
-            if (string.IsNullOrEmpty(email) || email.ToUpper() == "NULL") command.Parameters.AddWithValue("@Email", DBNull.Value);
-            else command.Parameters.AddWithValue("@Email", email);
-
-            command.Parameters.AddWithValue("@NationalityCountryID", nationalityCountryID);
-
-            if (string.IsNullOrEmpty(imagePath) || imagePath.ToUpper() == "NULL") command.Parameters.AddWithValue("@ImagePath", DBNull.Value);
-            else command.Parameters.AddWithValue("@ImagePath", imagePath);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
+                string query = @"UPDATE People SET NationalNo = @NationalNo, FirstName = @FirstName, SecondName = @SecondName, ThirdName = @ThirdName, LastName = @LastName, 
+                                 DateOfBirth = @DateOfBirth, Gendor = @Gendor, Address = @Address, Phone = @Phone, Email = @Email, NationalityCountryID = @NationalityCountryID, 
+                                 ImagePath = @ImagePath 
+                                 WHERE PersonID = @PersonID";
 
-                rowsAffected = command.ExecuteNonQuery();
-            }
-            catch
-            {
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@PersonID", personID);
+                    command.Parameters.AddWithValue("@NationalNo", nationalNo);
+                    command.Parameters.AddWithValue("@FirstName", firstName);
+                    command.Parameters.AddWithValue("@SecondName", secondName);
 
-            }
-            finally
-            {
-                connection.Close();
+                    if (string.IsNullOrEmpty(thirdName) || thirdName.ToUpper() == "NULL")
+                        command.Parameters.AddWithValue("@ThirdName", DBNull.Value);
+                    else
+                        command.Parameters.AddWithValue("@ThirdName", thirdName);
+
+                    command.Parameters.AddWithValue("@LastName", lastName);
+                    command.Parameters.AddWithValue("@DateOfBirth", dateOfBirth);
+                    command.Parameters.AddWithValue("@Gendor", gender);
+                    command.Parameters.AddWithValue("@Address", address);
+                    command.Parameters.AddWithValue("@Phone", phone);
+
+                    if (string.IsNullOrEmpty(email) || email.ToUpper() == "NULL")
+                        command.Parameters.AddWithValue("@Email", DBNull.Value);
+                    else
+                        command.Parameters.AddWithValue("@Email", email);
+
+                    command.Parameters.AddWithValue("@NationalityCountryID", nationalityCountryID);
+
+                    if (string.IsNullOrEmpty(imagePath) || imagePath.ToUpper() == "NULL")
+                        command.Parameters.AddWithValue("@ImagePath", DBNull.Value);
+                    else
+                        command.Parameters.AddWithValue("@ImagePath", imagePath);
+
+                    try
+                    {
+                        connection.Open();
+
+                        rowsAffected = command.ExecuteNonQuery();
+                    }
+                    catch
+                    {
+
+                    }
+                }
             }
 
             return (rowsAffected > 0);
@@ -248,25 +249,23 @@ namespace DVLD_DataAccess
         {
             int rowsAffected = 0;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = @"DELETE FROM People
-                            WHERE PersonID = @PersonID";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@PersonID", personID);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
+                string query = @"DELETE FROM People
+                                 WHERE PersonID = @PersonID";
 
-                rowsAffected = command.ExecuteNonQuery();
-            }
-            catch { }
-            finally
-            {
-                connection.Close();
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@PersonID", personID);
+
+                    try
+                    {
+                        connection.Open();
+
+                        rowsAffected = command.ExecuteNonQuery();
+                    }
+                    catch { }
+                }
             }
 
             return (rowsAffected > 0);
@@ -276,35 +275,32 @@ namespace DVLD_DataAccess
         {
             DataTable dt = new DataTable();
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = @"SELECT People.PersonID, People.NationalNo, People.FirstName, People.SecondName, People.ThirdName, People.LastName, People.Gendor, 
-                             CASE People.Gendor
-                                WHEN 0 THEN 'Male'
-                                ELSE 'Female'
-                            END AS GendorCaption,
-                            People.DateOfBirth, People.NationalityCountryID, Countries.CountryName, People.Phone, People.Email, People.ImagePath
-                            FROM People
-                            INNER JOIN Countries
-                            ON People.NationalityCountryID = Countries.CountryID
-                            ORDER BY People.FirstName;";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
+                string query = @"SELECT People.PersonID, People.NationalNo, People.FirstName, People.SecondName, People.ThirdName, People.LastName, People.Gendor, 
+                                 CASE People.Gendor
+                                    WHEN 0 THEN 'Male'
+                                    ELSE 'Female'
+                                END AS GendorCaption,
+                                People.DateOfBirth, People.NationalityCountryID, Countries.CountryName, People.Phone, People.Email, People.ImagePath
+                                FROM People
+                                INNER JOIN Countries
+                                ON People.NationalityCountryID = Countries.CountryID
+                                ORDER BY People.FirstName;";
 
-                SqlDataReader reader = command.ExecuteReader();
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    try
+                    {
+                        connection.Open();
 
-                if (reader.HasRows) dt.Load(reader);
-
-                reader.Close();
-            }
-            catch { }
-            finally
-            {
-                connection.Close();
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.HasRows) dt.Load(reader);
+                        }
+                    }
+                    catch { }
+                }
             }
 
             return dt;
@@ -314,28 +310,27 @@ namespace DVLD_DataAccess
         {
             bool isFound = false;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = "SELECT Found = 1 FROM People WHERE PersonID = @PersonID";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@PersonID", personID);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
-                object result = command.ExecuteScalar();
+                string query = "SELECT Found = 1 FROM People WHERE PersonID = @PersonID";
 
-                if (result != null) isFound = true;
-            }
-            catch
-            {
-                isFound = false;
-            }
-            finally
-            {
-                connection.Close();
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@PersonID", personID);
+
+                    try
+                    {
+                        connection.Open();
+
+                        object result = command.ExecuteScalar();
+
+                        if (result != null) isFound = true;
+                    }
+                    catch
+                    {
+                        isFound = false;
+                    }
+                }
             }
 
             return isFound;
@@ -345,28 +340,27 @@ namespace DVLD_DataAccess
         {
             bool isFound = false;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = "SELECT Found = 1 FROM People WHERE NationalNo = @NationalNo";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@NationalNo", nationalNo);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
-                object result = command.ExecuteScalar();
+                string query = "SELECT Found = 1 FROM People WHERE NationalNo = @NationalNo";
 
-                if (result != null) isFound = true;
-            }
-            catch
-            {
-                isFound = false;
-            }
-            finally
-            {
-                connection.Close();
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@NationalNo", nationalNo);
+
+                    try
+                    {
+                        connection.Open();
+
+                        object result = command.ExecuteScalar();
+
+                        if (result != null) isFound = true;
+                    }
+                    catch
+                    {
+                        isFound = false;
+                    }
+                }
             }
 
             return isFound;

@@ -10,43 +10,40 @@ namespace DVLD_DataAccess
         {
             bool isFound = false;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = "SELECT * FROM Users WHERE UserID = @UserID";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@UserID", userID);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
-                SqlDataReader reader = command.ExecuteReader();
+                string query = "SELECT * FROM Users WHERE UserID = @UserID";
 
-                if (reader.Read())
+                using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    isFound = true;
+                    command.Parameters.AddWithValue("@UserID", userID);
 
-                    personID = (int)reader["PersonID"];
-                    userName = (string)reader["UserName"];
-                    password = (string)reader["Password"];
-                    isActive = (bool)reader["IsActive"];
+                    try
+                    {
+                        connection.Open();
 
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                isFound = true;
+
+                                personID = (int)reader["PersonID"];
+                                userName = (string)reader["UserName"];
+                                password = (string)reader["Password"];
+                                isActive = (bool)reader["IsActive"];
+                            }
+                            else
+                            {
+                                isFound = false;
+                            }
+                        }
+                    }
+                    catch
+                    {
+                        isFound = false;
+                    }
                 }
-                else
-                {
-                    isFound = false;
-                }
-
-                reader.Close();
-            }
-            catch
-            {
-                isFound = false;
-            }
-            finally
-            {
-                connection.Close();
             }
 
             return isFound;
@@ -56,43 +53,40 @@ namespace DVLD_DataAccess
         {
             bool isFound = false;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = "SELECT * FROM Users WHERE PersonID = @PersonID";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@PersonID", personID);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
-                SqlDataReader reader = command.ExecuteReader();
+                string query = "SELECT * FROM Users WHERE PersonID = @PersonID";
 
-                if (reader.Read())
+                using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    isFound = true;
+                    command.Parameters.AddWithValue("@PersonID", personID);
 
-                    userID = (int)reader["UserID"];
-                    userName = (string)reader["UserName"];
-                    password = (string)reader["Password"];
-                    isActive = (bool)reader["IsActive"];
+                    try
+                    {
+                        connection.Open();
 
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                isFound = true;
+
+                                userID = (int)reader["UserID"];
+                                userName = (string)reader["UserName"];
+                                password = (string)reader["Password"];
+                                isActive = (bool)reader["IsActive"];
+                            }
+                            else
+                            {
+                                isFound = false;
+                            }
+                        }
+                    }
+                    catch
+                    {
+                        isFound = false;
+                    }
                 }
-                else
-                {
-                    isFound = false;
-                }
-
-                reader.Close();
-            }
-            catch
-            {
-                isFound = false;
-            }
-            finally
-            {
-                connection.Close();
             }
 
             return isFound;
@@ -102,44 +96,41 @@ namespace DVLD_DataAccess
         {
             bool isFound = false;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = @"SELECT * FROM Users 
-                             WHERE UserName = @UserName AND Password = @Password";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@UserName", userName);
-            command.Parameters.AddWithValue("@Password", password);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
-                SqlDataReader reader = command.ExecuteReader();
+                string query = @"SELECT * FROM Users 
+                                 WHERE UserName = @UserName AND Password = @Password";
 
-                if (reader.Read())
+                using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    isFound = true;
+                    command.Parameters.AddWithValue("@UserName", userName);
+                    command.Parameters.AddWithValue("@Password", password);
 
-                    userID = (int)reader["UserID"];
-                    personID = (int)reader["PersonID"];
-                    isActive = (bool)reader["IsActive"];
+                    try
+                    {
+                        connection.Open();
 
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                isFound = true;
+
+                                userID = (int)reader["UserID"];
+                                personID = (int)reader["PersonID"];
+                                isActive = (bool)reader["IsActive"];
+                            }
+                            else
+                            {
+                                isFound = false;
+                            }
+                        }
+                    }
+                    catch
+                    {
+                        isFound = false;
+                    }
                 }
-                else
-                {
-                    isFound = false;
-                }
-
-                reader.Close();
-            }
-            catch
-            {
-                isFound = false;
-            }
-            finally
-            {
-                connection.Close();
             }
 
             return isFound;
@@ -149,34 +140,33 @@ namespace DVLD_DataAccess
         {
             int userID = -1;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = @"INSERT INTO Users (PersonID, UserName, Password, IsActive)
-                                VALUES (@PersonID, @UserName, @Password, @IsActive)
-                                SELECT SCOPE_IDENTITY()";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@PersonID", personID);
-            command.Parameters.AddWithValue("@UserName", userName);
-            command.Parameters.AddWithValue("@Password", password);
-            command.Parameters.AddWithValue("@IsActive", isActive);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
+                string query = @"INSERT INTO Users (PersonID, UserName, Password, IsActive)
+                                 VALUES (@PersonID, @UserName, @Password, @IsActive)
+                                 SELECT SCOPE_IDENTITY()";
 
-                object result = command.ExecuteScalar();
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@PersonID", personID);
+                    command.Parameters.AddWithValue("@UserName", userName);
+                    command.Parameters.AddWithValue("@Password", password);
+                    command.Parameters.AddWithValue("@IsActive", isActive);
 
-                if (result != null && int.TryParse(result.ToString(), out int insertedID)) userID = insertedID;
-            }
-            catch
-            {
+                    try
+                    {
+                        connection.Open();
 
-            }
-            finally
-            {
-                connection.Close();
+                        object result = command.ExecuteScalar();
+
+                        if (result != null && int.TryParse(result.ToString(), out int insertedID))
+                            userID = insertedID;
+                    }
+                    catch
+                    {
+
+                    }
+                }
             }
 
             return userID;
@@ -186,28 +176,26 @@ namespace DVLD_DataAccess
         {
             int rowsAffected = 0;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = @"UPDATE Users SET UserName = @UserName, Password = @Password, IsActive = @IsActive 
-                            WHERE UserID = @UserID";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@UserID", userID);
-            command.Parameters.AddWithValue("@UserName", userName);
-            command.Parameters.AddWithValue("@Password", newPassword);
-            command.Parameters.AddWithValue("@IsActive", isActive);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
+                string query = @"UPDATE Users SET UserName = @UserName, Password = @Password, IsActive = @IsActive 
+                                 WHERE UserID = @UserID";
 
-                rowsAffected = command.ExecuteNonQuery();
-            }
-            catch { }
-            finally
-            {
-                connection.Close();
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@UserID", userID);
+                    command.Parameters.AddWithValue("@UserName", userName);
+                    command.Parameters.AddWithValue("@Password", newPassword);
+                    command.Parameters.AddWithValue("@IsActive", isActive);
+
+                    try
+                    {
+                        connection.Open();
+
+                        rowsAffected = command.ExecuteNonQuery();
+                    }
+                    catch { }
+                }
             }
 
             return (rowsAffected > 0);
@@ -217,26 +205,24 @@ namespace DVLD_DataAccess
         {
             int rowsAffected = 0;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = @"UPDATE Users SET Password = @Password 
-                            WHERE UserID = @UserID";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@UserID", userID);
-            command.Parameters.AddWithValue("@Password", newPassword);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
+                string query = @"UPDATE Users SET Password = @Password 
+                                 WHERE UserID = @UserID";
 
-                rowsAffected = command.ExecuteNonQuery();
-            }
-            catch { }
-            finally
-            {
-                connection.Close();
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@UserID", userID);
+                    command.Parameters.AddWithValue("@Password", newPassword);
+
+                    try
+                    {
+                        connection.Open();
+
+                        rowsAffected = command.ExecuteNonQuery();
+                    }
+                    catch { }
+                }
             }
 
             return (rowsAffected > 0);
@@ -246,25 +232,23 @@ namespace DVLD_DataAccess
         {
             int rowsAffected = 0;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = @"DELETE FROM Users
-                            WHERE UserID = @UserID";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@UserID", userID);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
+                string query = @"DELETE FROM Users
+                                 WHERE UserID = @UserID";
 
-                rowsAffected = command.ExecuteNonQuery();
-            }
-            catch { }
-            finally
-            {
-                connection.Close();
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@UserID", userID);
+
+                    try
+                    {
+                        connection.Open();
+
+                        rowsAffected = command.ExecuteNonQuery();
+                    }
+                    catch { }
+                }
             }
 
             return (rowsAffected > 0);
@@ -274,31 +258,29 @@ namespace DVLD_DataAccess
         {
             DataTable dt = new DataTable();
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = @"SELECT  Users.UserID, Users.PersonID,
-                                FullName = People.FirstName + ' ' + People.SecondName + ' ' + ISNULL( People.ThirdName,'') +' ' + People.LastName,
-                                Users.UserName, Users.IsActive
-                            FROM  Users 
-                            INNER JOIN People 
-                            ON Users.PersonID = People.PersonID";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
+                string query = @"SELECT  Users.UserID, Users.PersonID,
+                                 FullName = People.FirstName + ' ' + People.SecondName + ' ' + ISNULL( People.ThirdName,'') +' ' + People.LastName,
+                                 Users.UserName, Users.IsActive
+                                 FROM  Users 
+                                 INNER JOIN People 
+                                 ON Users.PersonID = People.PersonID";
 
-                SqlDataReader reader = command.ExecuteReader();
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    try
+                    {
+                        connection.Open();
 
-                if (reader.HasRows) dt.Load(reader);
-
-                reader.Close();
-            }
-            catch { }
-            finally
-            {
-                connection.Close();
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.HasRows)
+                                dt.Load(reader);
+                        }
+                    }
+                    catch { }
+                }
             }
 
             return dt;
@@ -308,28 +290,28 @@ namespace DVLD_DataAccess
         {
             bool isFound = false;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = "SELECT Found = 1 FROM Users WHERE UserID = @UserID";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@UserID", userID);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
-                object result = command.ExecuteScalar();
+                string query = "SELECT Found = 1 FROM Users WHERE UserID = @UserID";
 
-                if (result != null) isFound = true;
-            }
-            catch
-            {
-                isFound = false;
-            }
-            finally
-            {
-                connection.Close();
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@UserID", userID);
+
+                    try
+                    {
+                        connection.Open();
+
+                        object result = command.ExecuteScalar();
+
+                        if (result != null)
+                            isFound = true;
+                    }
+                    catch
+                    {
+                        isFound = false;
+                    }
+                }
             }
 
             return isFound;
@@ -339,28 +321,28 @@ namespace DVLD_DataAccess
         {
             bool isFound = false;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = "SELECT Found = 1 FROM Users WHERE UserName = @UserName";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@UserName", userName);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
-                object result = command.ExecuteScalar();
+                string query = "SELECT Found = 1 FROM Users WHERE UserName = @UserName";
 
-                if (result != null) isFound = true;
-            }
-            catch
-            {
-                isFound = false;
-            }
-            finally
-            {
-                connection.Close();
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@UserName", userName);
+
+                    try
+                    {
+                        connection.Open();
+
+                        object result = command.ExecuteScalar();
+
+                        if (result != null)
+                            isFound = true;
+                    }
+                    catch
+                    {
+                        isFound = false;
+                    }
+                }
             }
 
             return isFound;
@@ -370,28 +352,28 @@ namespace DVLD_DataAccess
         {
             bool isFound = false;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = "SELECT Found = 1 FROM Users WHERE PersonID = @PersonID";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@PersonID", personID);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
-                object result = command.ExecuteScalar();
+                string query = "SELECT Found = 1 FROM Users WHERE PersonID = @PersonID";
 
-                if (result != null) isFound = true;
-            }
-            catch
-            {
-                isFound = false;
-            }
-            finally
-            {
-                connection.Close();
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@PersonID", personID);
+
+                    try
+                    {
+                        connection.Open();
+
+                        object result = command.ExecuteScalar();
+
+                        if (result != null)
+                            isFound = true;
+                    }
+                    catch
+                    {
+                        isFound = false;
+                    }
+                }
             }
 
             return isFound;

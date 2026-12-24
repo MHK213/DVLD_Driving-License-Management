@@ -9,42 +9,39 @@ namespace DVLD_DataAccess
         {
             bool isFound = false;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = "SELECT * FROM TestTypes WHERE TestTypeID = @TestTypeID";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@TestTypeID", testTypeID);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
-                SqlDataReader reader = command.ExecuteReader();
+                string query = "SELECT * FROM TestTypes WHERE TestTypeID = @TestTypeID";
 
-                if (reader.Read())
+                using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    isFound = true;
+                    command.Parameters.AddWithValue("@TestTypeID", testTypeID);
 
-                    testTypeTitle = (string)reader["TestTypeTitle"];
-                    testTypeDescription = (string)reader["TestTypeDescription"];
-                    testFees = (decimal)reader["TestTypeFees"];
+                    try
+                    {
+                        connection.Open();
 
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                isFound = true;
+
+                                testTypeTitle = (string)reader["TestTypeTitle"];
+                                testTypeDescription = (string)reader["TestTypeDescription"];
+                                testFees = (decimal)reader["TestTypeFees"];
+                            }
+                            else
+                            {
+                                isFound = false;
+                            }
+                        }
+                    }
+                    catch
+                    {
+                        isFound = false;
+                    }
                 }
-                else
-                {
-                    isFound = false;
-                }
-
-                reader.Close();
-            }
-            catch
-            {
-                isFound = false;
-            }
-            finally
-            {
-                connection.Close();
             }
 
             return isFound;
@@ -54,31 +51,29 @@ namespace DVLD_DataAccess
         {
             int rowsAffected = 0;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = @"UPDATE TestTypes SET TestTypeTitle = @TestTypeTitle, TestTypeDescription = @TestTypeDescription, TestTypeFees = @TestTypeFees 
-                            WHERE TestTypeID = @TestTypeID";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@TestTypeID", testTypeID);
-            command.Parameters.AddWithValue("@TestTypeTitle", testTypeTitle);
-            command.Parameters.AddWithValue("@TestTypeDescription", testTypeDescription);
-            command.Parameters.AddWithValue("@TestTypeFees", testFees);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
+                string query = @"UPDATE TestTypes SET TestTypeTitle = @TestTypeTitle, TestTypeDescription = @TestTypeDescription, TestTypeFees = @TestTypeFees 
+                                 WHERE TestTypeID = @TestTypeID";
 
-                rowsAffected = command.ExecuteNonQuery();
-            }
-            catch
-            {
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@TestTypeID", testTypeID);
+                    command.Parameters.AddWithValue("@TestTypeTitle", testTypeTitle);
+                    command.Parameters.AddWithValue("@TestTypeDescription", testTypeDescription);
+                    command.Parameters.AddWithValue("@TestTypeFees", testFees);
 
-            }
-            finally
-            {
-                connection.Close();
+                    try
+                    {
+                        connection.Open();
+
+                        rowsAffected = command.ExecuteNonQuery();
+                    }
+                    catch
+                    {
+
+                    }
+                }
             }
 
             return (rowsAffected > 0);
@@ -88,27 +83,25 @@ namespace DVLD_DataAccess
         {
             DataTable dt = new DataTable();
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = @"SELECT * FROM TestTypes
-                            ORDER BY TestTypeID;";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
+                string query = @"SELECT * FROM TestTypes
+                                 ORDER BY TestTypeID;";
 
-                SqlDataReader reader = command.ExecuteReader();
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    try
+                    {
+                        connection.Open();
 
-                if (reader.HasRows) dt.Load(reader);
-
-                reader.Close();
-            }
-            catch { }
-            finally
-            {
-                connection.Close();
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.HasRows)
+                                dt.Load(reader);
+                        }
+                    }
+                    catch { }
+                }
             }
 
             return dt;

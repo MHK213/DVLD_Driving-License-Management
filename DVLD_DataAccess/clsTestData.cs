@@ -10,100 +10,94 @@ namespace DVLD_DataAccess
         {
             bool isFound = false;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = "SELECT * FROM Tests WHERE TestID = @TestID";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@TestID", testID);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
-                SqlDataReader reader = command.ExecuteReader();
+                string query = "SELECT * FROM Tests WHERE TestID = @TestID";
 
-                if (reader.Read())
+                using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    isFound = true;
+                    command.Parameters.AddWithValue("@TestID", testID);
 
-                    testAppointmentID = (int)reader["TestAppointmentID"];
-                    testResult = (bool)reader["TestResult"];
+                    try
+                    {
+                        connection.Open();
 
-                    notes = (reader["Notes"] != DBNull.Value) ? (string)reader["Notes"] : "";
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                isFound = true;
 
-                    createdByUserID = (int)reader["CreatedByUserID"];
+                                testAppointmentID = (int)reader["TestAppointmentID"];
+                                testResult = (bool)reader["TestResult"];
 
+                                notes = (reader["Notes"] != DBNull.Value) ? (string)reader["Notes"] : "";
+
+                                createdByUserID = (int)reader["CreatedByUserID"];
+                            }
+                        }
+                    }
+                    catch
+                    {
+                        isFound = false;
+                    }
                 }
-
-                reader.Close();
-            }
-            catch
-            {
-                isFound = false;
-            }
-            finally
-            {
-                connection.Close();
             }
 
             return isFound;
         }
 
-        public static bool GetLastTestByPersonAndTestTypeAndLicenseClass(int personID, int testTypeID, int licenseClassID, ref int testID, ref int testAppointmentID, ref bool testResult, 
+        public static bool GetLastTestByPersonAndTestTypeAndLicenseClass(int personID, int testTypeID, int licenseClassID, ref int testID, ref int testAppointmentID, ref bool testResult,
             ref string notes, ref int createdByUserID)
         {
             bool isFound = false;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = @"SELECT  top 1 Tests.TestID, Tests.TestAppointmentID, Tests.TestResult, Tests.Notes, Tests.CreatedByUserID, Applications.ApplicantPersonID
-                             FROM LocalDrivingLicenseApplications 
-                             INNER JOIN Tests 
-                             INNER JOIN TestAppointments 
-                                ON Tests.TestAppointmentID = TestAppointments.TestAppointmentID 
-                                ON LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationID = TestAppointments.LocalDrivingLicenseApplicationID 
-                             INNER JOIN Applications 
-                                ON LocalDrivingLicenseApplications.ApplicationID = Applications.ApplicationID
-                             WHERE (Applications.ApplicantPersonID = @PersonID) 
-                                AND (LocalDrivingLicenseApplications.LicenseClassID = @LicenseClassID)
-                                AND ( TestAppointments.TestTypeID=@TestTypeID)
-                             ORDER BY Tests.TestAppointmentID DESC";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@PersonID", personID);
-            command.Parameters.AddWithValue("@TestTypeID", testTypeID);
-            command.Parameters.AddWithValue("@LicenseClassID", licenseClassID);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
-                SqlDataReader reader = command.ExecuteReader();
+                string query = @"SELECT  top 1 Tests.TestID, Tests.TestAppointmentID, Tests.TestResult, Tests.Notes, Tests.CreatedByUserID, Applications.ApplicantPersonID
+                                 FROM LocalDrivingLicenseApplications 
+                                 INNER JOIN Tests 
+                                 INNER JOIN TestAppointments 
+                                    ON Tests.TestAppointmentID = TestAppointments.TestAppointmentID 
+                                    ON LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationID = TestAppointments.LocalDrivingLicenseApplicationID 
+                                 INNER JOIN Applications 
+                                    ON LocalDrivingLicenseApplications.ApplicationID = Applications.ApplicationID
+                                 WHERE (Applications.ApplicantPersonID = @PersonID) 
+                                    AND (LocalDrivingLicenseApplications.LicenseClassID = @LicenseClassID)
+                                    AND ( TestAppointments.TestTypeID=@TestTypeID)
+                                 ORDER BY Tests.TestAppointmentID DESC";
 
-                if (reader.Read())
+                using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    isFound = true;
+                    command.Parameters.AddWithValue("@PersonID", personID);
+                    command.Parameters.AddWithValue("@TestTypeID", testTypeID);
+                    command.Parameters.AddWithValue("@LicenseClassID", licenseClassID);
 
-                    testID = (int)reader["TestID"];
-                    testAppointmentID = (int)reader["TestAppointmentID"];
-                    testResult = (bool)reader["TestResult"];
+                    try
+                    {
+                        connection.Open();
 
-                    notes = (reader["Notes"] != DBNull.Value) ? (string)reader["Notes"] : "";
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                isFound = true;
 
-                    createdByUserID = (int)reader["CreatedByUserID"];
+                                testID = (int)reader["TestID"];
+                                testAppointmentID = (int)reader["TestAppointmentID"];
+                                testResult = (bool)reader["TestResult"];
 
+                                notes = (reader["Notes"] != DBNull.Value) ? (string)reader["Notes"] : "";
+
+                                createdByUserID = (int)reader["CreatedByUserID"];
+                            }
+                        }
+                    }
+                    catch
+                    {
+                        isFound = false;
+                    }
                 }
-
-                reader.Close();
-            }
-            catch
-            {
-                isFound = false;
-            }
-            finally
-            {
-                connection.Close();
             }
 
             return isFound;
@@ -113,38 +107,39 @@ namespace DVLD_DataAccess
         {
             int testID = -1;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = @"INSERT INTO Tests (TestAppointmentID, TestResult, Notes, CreatedByUserID)
-                                VALUES (@TestAppointmentID, @TestResult, @Notes, @CreatedByUserID)
-                             Update TestAppointments Set IsLocked = 1 Where TestAppointmentID = @TestAppointmentID
-                             SELECT SCOPE_IDENTITY()";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@TestAppointmentID", testAppointmentID);
-            command.Parameters.AddWithValue("@TestResult", testResult);
-
-            if (string.IsNullOrEmpty(notes)) command.Parameters.AddWithValue("@Notes", DBNull.Value);
-            else command.Parameters.AddWithValue("@Notes", notes);
-
-            command.Parameters.AddWithValue("@CreatedByUserID", createdByUserID);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
+                string query = @"INSERT INTO Tests (TestAppointmentID, TestResult, Notes, CreatedByUserID)
+                                 VALUES (@TestAppointmentID, @TestResult, @Notes, @CreatedByUserID)
+                                 Update TestAppointments Set IsLocked = 1 Where TestAppointmentID = @TestAppointmentID
+                                 SELECT SCOPE_IDENTITY()";
 
-                object result = command.ExecuteScalar();
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@TestAppointmentID", testAppointmentID);
+                    command.Parameters.AddWithValue("@TestResult", testResult);
 
-                if (result != null && int.TryParse(result.ToString(), out int insertedID)) testID = insertedID;
-            }
-            catch
-            {
+                    if (string.IsNullOrEmpty(notes))
+                        command.Parameters.AddWithValue("@Notes", DBNull.Value);
+                    else
+                        command.Parameters.AddWithValue("@Notes", notes);
 
-            }
-            finally
-            {
-                connection.Close();
+                    command.Parameters.AddWithValue("@CreatedByUserID", createdByUserID);
+
+                    try
+                    {
+                        connection.Open();
+
+                        object result = command.ExecuteScalar();
+
+                        if (result != null && int.TryParse(result.ToString(), out int insertedID))
+                            testID = insertedID;
+                    }
+                    catch
+                    {
+
+                    }
+                }
             }
 
             return testID;
@@ -154,30 +149,30 @@ namespace DVLD_DataAccess
         {
             int rowsAffected = 0;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = @"UPDATE Tests SET TestAppointmentID = @TestAppointmentID, TestResult = @TestResult, Notes = @Notes
-                            WHERE TestID = @TestID";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@TestID", testID);
-            command.Parameters.AddWithValue("@TestAppointmentID", testAppointmentID);
-            command.Parameters.AddWithValue("@TestResult", testResult);
-
-            if (string.IsNullOrEmpty(notes)) command.Parameters.AddWithValue("@Notes", DBNull.Value);
-            else command.Parameters.AddWithValue("@Notes", notes);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
+                string query = @"UPDATE Tests SET TestAppointmentID = @TestAppointmentID, TestResult = @TestResult, Notes = @Notes
+                                 WHERE TestID = @TestID";
 
-                rowsAffected = command.ExecuteNonQuery();
-            }
-            catch { }
-            finally
-            {
-                connection.Close();
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@TestID", testID);
+                    command.Parameters.AddWithValue("@TestAppointmentID", testAppointmentID);
+                    command.Parameters.AddWithValue("@TestResult", testResult);
+
+                    if (string.IsNullOrEmpty(notes))
+                        command.Parameters.AddWithValue("@Notes", DBNull.Value);
+                    else
+                        command.Parameters.AddWithValue("@Notes", notes);
+
+                    try
+                    {
+                        connection.Open();
+
+                        rowsAffected = command.ExecuteNonQuery();
+                    }
+                    catch { }
+                }
             }
 
             return (rowsAffected > 0);
@@ -187,26 +182,24 @@ namespace DVLD_DataAccess
         {
             DataTable dt = new DataTable();
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = "SELECT * FROM Tests ORDER BY TestID;";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
+                string query = "SELECT * FROM Tests ORDER BY TestID;";
 
-                SqlDataReader reader = command.ExecuteReader();
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    try
+                    {
+                        connection.Open();
 
-                if (reader.HasRows) dt.Load(reader);
-
-                reader.Close();
-            }
-            catch { }
-            finally
-            {
-                connection.Close();
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.HasRows)
+                                dt.Load(reader);
+                        }
+                    }
+                    catch { }
+                }
             }
 
             return dt;
@@ -216,29 +209,28 @@ namespace DVLD_DataAccess
         {
             byte passedTestCount = 0;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = @"SELECT COUNT(*) AS PassedTestCount
-                            FROM Tests
-                            INNER JOIN TestAppointments ON Tests.TestAppointmentID = TestAppointments.TestAppointmentID
-                            WHERE TestAppointments.LocalDrivingLicenseApplicationID = @LocalDrivingLicenseApplicationID AND Tests.TestResult = 1;";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@LocalDrivingLicenseApplicationID", localDrivingLicenseApplicationID);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
+                string query = @"SELECT COUNT(*) AS PassedTestCount
+                                 FROM Tests
+                                 INNER JOIN TestAppointments ON Tests.TestAppointmentID = TestAppointments.TestAppointmentID
+                                 WHERE TestAppointments.LocalDrivingLicenseApplicationID = @LocalDrivingLicenseApplicationID AND Tests.TestResult = 1;";
 
-                object result = command.ExecuteScalar();
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@LocalDrivingLicenseApplicationID", localDrivingLicenseApplicationID);
 
-                if (result != null && byte.TryParse(result.ToString(), out byte count)) passedTestCount = count;
-            }
-            catch {}
-            finally
-            {
-                connection.Close();
+                    try
+                    {
+                        connection.Open();
+
+                        object result = command.ExecuteScalar();
+
+                        if (result != null && byte.TryParse(result.ToString(), out byte count))
+                            passedTestCount = count;
+                    }
+                    catch { }
+                }
             }
 
             return passedTestCount;

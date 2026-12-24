@@ -9,41 +9,38 @@ namespace DVLD_DataAccess
         {
             bool isFound = false;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = "SELECT * FROM ApplicationTypes WHERE ApplicationTypeID = @ApplicationTypeID";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@ApplicationTypeID", applicationTypeID);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
-                SqlDataReader reader = command.ExecuteReader();
+                string query = "SELECT * FROM ApplicationTypes WHERE ApplicationTypeID = @ApplicationTypeID";
 
-                if (reader.Read())
+                using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    isFound = true;
+                    command.Parameters.AddWithValue("@ApplicationTypeID", applicationTypeID);
 
-                    applicationTypeTitle = (string)reader["ApplicationTypeTitle"];
-                    applicationFees = (decimal)reader["ApplicationFees"];
+                    try
+                    {
+                        connection.Open();
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                isFound = true;
 
+                                applicationTypeTitle = (string)reader["ApplicationTypeTitle"];
+                                applicationFees = (decimal)reader["ApplicationFees"];
+
+                            }
+                            else
+                            {
+                                isFound = false;
+                            }
+                        }
+                    }
+                    catch
+                    {
+                        isFound = false;
+                    }
                 }
-                else
-                {
-                    isFound = false;
-                }
-
-                reader.Close();
-            }
-            catch
-            {
-                isFound = false;
-            }
-            finally
-            {
-                connection.Close();
             }
 
             return isFound;
@@ -53,30 +50,28 @@ namespace DVLD_DataAccess
         {
             int rowsAffected = 0;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = @"UPDATE ApplicationTypes SET ApplicationTypeTitle = @ApplicationTypeTitle, ApplicationFees = @ApplicationFees 
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            {
+                string query = @"UPDATE ApplicationTypes SET ApplicationTypeTitle = @ApplicationTypeTitle, ApplicationFees = @ApplicationFees 
                             WHERE ApplicationTypeID = @ApplicationTypeID";
 
-            SqlCommand command = new SqlCommand(query, connection);
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@ApplicationTypeID", applicationTypeID);
+                    command.Parameters.AddWithValue("@ApplicationTypeTitle", applicationTypeTitle);
+                    command.Parameters.AddWithValue("@ApplicationFees", applicationFees);
 
-            command.Parameters.AddWithValue("@ApplicationTypeID", applicationTypeID);
-            command.Parameters.AddWithValue("@ApplicationTypeTitle", applicationTypeTitle);
-            command.Parameters.AddWithValue("@ApplicationFees", applicationFees);
+                    try
+                    {
+                        connection.Open();
 
-            try
-            {
-                connection.Open();
+                        rowsAffected = command.ExecuteNonQuery();
+                    }
+                    catch
+                    {
 
-                rowsAffected = command.ExecuteNonQuery();
-            }
-            catch
-            {
-
-            }
-            finally
-            {
-                connection.Close();
+                    }
+                }
             }
 
             return (rowsAffected > 0);
@@ -86,27 +81,24 @@ namespace DVLD_DataAccess
         {
             DataTable dt = new DataTable();
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = @"SELECT * FROM ApplicationTypes
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            {
+                string query = @"SELECT * FROM ApplicationTypes
                             ORDER BY ApplicationTypeTitle;";
 
-            SqlCommand command = new SqlCommand(query, connection);
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    try
+                    {
+                        connection.Open();
 
-            try
-            {
-                connection.Open();
-
-                SqlDataReader reader = command.ExecuteReader();
-
-                if (reader.HasRows) dt.Load(reader);
-
-                reader.Close();
-            }
-            catch { }
-            finally
-            {
-                connection.Close();
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.HasRows) dt.Load(reader);
+                        }
+                    }
+                    catch { }
+                }
             }
 
             return dt;
