@@ -135,6 +135,24 @@ commands.
 The Data Access Layer does not contain business rules or user interface
 logic.
 
+### ADO.NET Resource Management
+
+The Data Access Layer was updated to improve database resource management
+across all DataLayer classes.
+
+ADO.NET objects such as `SqlConnection`, `SqlCommand`, and
+`SqlDataReader` are now managed with C# `using` statements. This ensures
+that these resources are disposed of automatically when their scope ends,
+including when an exception occurs.
+
+This update also removes manual `Close()` calls and unnecessary
+`finally` blocks where disposal is handled by `using`.
+
+The changes focus on resource lifecycle management without changing the
+existing data-access behavior. SQL queries, method signatures,
+parameters, return values, business logic, and exception handling were
+preserved.
+
 ## Database Design
 
 The application uses a relational SQL Server database named `DVLD`.
