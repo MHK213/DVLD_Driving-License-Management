@@ -1,9 +1,9 @@
-﻿using System;
+﻿using System.Configuration;
 
 namespace DVLD_DataAccess
 {
     static class clsDataAccessSettings
     {
-        static public readonly string ConnectionString = "Server=.;Database=DVLD;User Id=sa;Password=123456;";
+        static public readonly string ConnectionString = ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString;
     }
 }
